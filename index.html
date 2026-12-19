@@ -1,0 +1,4310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiêu Sang Phương — Quản lý tài chính gia đình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   Chi tiêu Sang Phương — Family Finance App Styles
+   4 Main Groups (Thu, Chi, Tiết kiệm, Đầu tư) + Spender Tracking
+   ========================================================================== */
+
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #e5e9f2;
+  --border-strong: #d4dce8;
+
+  --text: #162032;
+  --text-secondary: #4e5d73;
+  --text-muted: #7b8aa1;
+
+  --primary: #1f5eff;
+  --primary-hover: #174ce0;
+  --primary-soft: #eef4ff;
+
+  /* 4 Main Groups */
+  --income: #0f9d6e;
+  --income-bg: #ecfdf5;
+  --income-border: #bbf7d0;
+
+  --expense: #e5484d;
+  --expense-bg: #fff1f2;
+  --expense-border: #fecdd3;
+
+  --saving: #0284c7;
+  --saving-bg: #f0f9ff;
+  --saving-border: #bae6fd;
+
+  --invest: #7c3aed;
+  --invest-bg: #f5f3ff;
+  --invest-border: #ddd6fe;
+
+  --balance: #0f172a;
+  --balance-bg: #f1f5f9;
+
+  /* Spenders */
+  --sang: #0284c7;
+  --sang-bg: #e0f2fe;
+  --sang-border: #7dd3fc;
+
+  --phuong: #db2777;
+  --phuong-bg: #fce7f3;
+  --phuong-border: #f9a8d4;
+
+  --shared: #0d9488;
+  --shared-bg: #ccfbf1;
+  --shared-border: #5eead4;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+
+  --font: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Inline Chibi Icons ---------- */
+.chibi-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.chibi-ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ico-xs { width: 16px; height: 16px; }
+.ico-sm { width: 20px; height: 20px; }
+.ico-md { width: 24px; height: 24px; }
+.ico-lg { width: 32px; height: 32px; }
+.ico-couple-xs { width: 22px; height: 16px; }
+.ico-couple-sm { width: 26px; height: 20px; }
+.ico-couple-md { width: 32px; height: 24px; }
+.ico-couple-lg { width: 40px; height: 30px; }
+
+/* ---------- Top Bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #eef4ff 0%, #ccfbf1 100%);
+  border: 1.5px solid #bfdbfe;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(31, 94, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Spouse switcher pill */
+.author-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.author-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 4px 10px 4px 6px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.author-btn:hover { color: var(--text); }
+
+.author-btn.active[data-author="Sang"] {
+  background: var(--sang-bg);
+  color: var(--sang);
+}
+
+.author-btn.active[data-author="Phương"] {
+  background: var(--phuong-bg);
+  color: var(--phuong);
+}
+
+.author-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.period-filter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-subtle);
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 4px;
+}
+
+.select-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.select-wrap select {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-wrap select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 94, 255, 0.12);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sync-btn {
+  position: relative;
+  border-color: #c7d7fe !important;
+  background: #f5f8ff !important;
+  color: var(--primary) !important;
+}
+
+.sync-btn:hover {
+  background: #eaf1ff !important;
+  border-color: var(--primary) !important;
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.sync-dot.online {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.sync-dot.syncing { background: #f59e0b; }
+.sync-dot.error { background: #e5484d; }
+
+/* ---------- Navigation Tabs ---------- */
+.nav-tabs {
+  border-top: 1px solid #f1f4f9;
+}
+
+.nav-tabs-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.nav-tabs-group {
+  display: flex;
+  gap: 6px;
+}
+
+.sync-status-bar {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--primary); }
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 3px 3px 0 0;
+  background: var(--primary);
+}
+
+.tab-badge {
+  background: #edf1f8;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-tab.active .tab-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7.5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:hover { text-decoration: none; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(31, 94, 255, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary.mode-income {
+  background: var(--income);
+  box-shadow: 0 2px 6px rgba(15, 157, 110, 0.28);
+}
+.btn-primary.mode-income:hover { background: #0c855d; }
+
+.btn-primary.mode-expense {
+  background: var(--expense);
+  box-shadow: 0 2px 6px rgba(229, 72, 77, 0.26);
+}
+.btn-primary.mode-expense:hover { background: #ce373c; }
+
+.btn-primary.mode-saving {
+  background: var(--saving);
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+}
+.btn-primary.mode-saving:hover { background: #0369a1; }
+
+.btn-primary.mode-invest {
+  background: var(--invest);
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28);
+}
+.btn-primary.mode-invest:hover { background: #6d28d9; }
+
+.btn-secondary {
+  background: #fff;
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-sheet {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.btn-sheet:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border-color: var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+}
+
+.btn-icon:hover {
+  background: var(--surface-subtle);
+  color: var(--primary);
+}
+
+.btn-lg {
+  padding: 11px 22px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--expense);
+  padding: 4px 8px;
+}
+
+.btn-text:hover { background: var(--expense-bg); }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.btn-link:hover { text-decoration: underline; }
+
+/* ---------- Main Container & 5 KPI Cards ---------- */
+.main-content {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 24px 48px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.kpi-income::before { background: var(--income); }
+.kpi-expense::before { background: var(--expense); }
+.kpi-saving::before { background: var(--saving); }
+.kpi-invest::before { background: var(--invest); }
+.kpi-balance::before { background: var(--balance); }
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kpi-income .kpi-icon { background: var(--income-bg); color: var(--income); }
+.kpi-expense .kpi-icon { background: var(--expense-bg); color: var(--expense); }
+.kpi-saving .kpi-icon { background: var(--saving-bg); color: var(--saving); }
+.kpi-invest .kpi-icon { background: var(--invest-bg); color: var(--invest); }
+.kpi-balance .kpi-icon { background: var(--balance-bg); color: var(--balance); }
+
+.kpi-value {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.kpi-income .kpi-value { color: var(--income); }
+.kpi-expense .kpi-value { color: var(--expense); }
+.kpi-saving .kpi-value { color: var(--saving); }
+.kpi-invest .kpi-value { color: var(--invest); }
+.kpi-balance .kpi-value.negative { color: var(--expense); }
+
+.kpi-meta {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Cards & Tabs ---------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- Overview Top Grid ---------- */
+.overview-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+  align-items: start;
+}
+
+/* ---------- Entry Form ---------- */
+.tx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.label-hint {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* 4 Main Groups Switcher */
+.group-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.group-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-subtle);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.group-btn:hover {
+  border-color: var(--border-strong);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.group-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-income { background: var(--income); }
+.dot-expense { background: var(--expense); }
+.dot-saving { background: var(--saving); }
+.dot-invest { background: var(--invest); }
+
+.group-btn.active[data-group="Thu"] {
+  background: var(--income-bg);
+  border-color: var(--income);
+  color: var(--income);
+  box-shadow: 0 0 0 3px rgba(15, 157, 110, 0.12);
+}
+
+.group-btn.active[data-group="Chi"] {
+  background: var(--expense-bg);
+  border-color: var(--expense);
+  color: var(--expense);
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.12);
+}
+
+.group-btn.active[data-group="Tiết kiệm"] {
+  background: var(--saving-bg);
+  border-color: var(--saving);
+  color: var(--saving);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.group-btn.active[data-group="Đầu tư"] {
+  background: var(--invest-bg);
+  border-color: var(--invest);
+  color: var(--invest);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+/* Spender Switcher (Sang / Phương / Chi tiêu chung) */
+.spender-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.spender-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.spender-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+  transform: translateY(-1px);
+}
+
+.spender-btn.active[data-spender="Sang"] {
+  background: var(--sang-bg);
+  border-color: var(--sang);
+  color: var(--sang);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.spender-btn.active[data-spender="Phương"] {
+  background: var(--phuong-bg);
+  border-color: var(--phuong);
+  color: var(--phuong);
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+}
+
+.spender-btn.active[data-spender="Chi tiêu chung"] {
+  background: var(--shared-bg);
+  border-color: var(--shared);
+  color: var(--shared);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6.5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.cat-chip.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.cat-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="date"],
+input[type="search"],
+textarea,
+select.input-sm {
+  width: 100%;
+  padding: 9.5px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="date"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select.input-sm:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 94, 255, 0.12);
+}
+
+.amount-input-wrap { position: relative; }
+
+.amount-input-wrap input {
+  padding-right: 34px;
+  font-weight: 700;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.currency-suffix {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.quick-amounts,
+.quick-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.chip-amt,
+.chip-date {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.chip-amt:hover,
+.chip-date:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.author-inline-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---------- Recent List ---------- */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 515px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid #eef2f7;
+  background: #fcfdff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.recent-item:hover {
+  border-color: var(--border-strong);
+  background: #fff;
+}
+
+.recent-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.recent-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.recent-info { min-width: 0; }
+
+.recent-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 1px;
+}
+
+.spender-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1.5px 8px 1.5px 4px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.spender-tag.sang { background: var(--sang-bg); color: var(--sang); }
+.spender-tag.phuong { background: var(--phuong-bg); color: var(--phuong); }
+.spender-tag.shared { background: var(--shared-bg); color: var(--shared); }
+
+.recent-right { text-align: right; flex-shrink: 0; }
+
+.recent-amount {
+  font-weight: 700;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.amt-income { color: var(--income); }
+.amt-expense { color: var(--expense); }
+.amt-saving { color: var(--saving); }
+.amt-invest { color: var(--invest); }
+
+.recent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.mini-action {
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.mini-action:hover { color: var(--primary); background: var(--primary-soft); }
+.mini-action.del:hover { color: var(--expense); background: var(--expense-bg); }
+
+/* ---------- Chart Cards ---------- */
+.chart-card { margin-bottom: 20px; }
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.chart-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tag-a { background: #e0ecff; color: #1648c7; }
+.tag-b { background: #fef3c7; color: #b45309; }
+
+.segmented {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover { color: var(--text); }
+
+.seg-btn.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Spender Summary Strip inside Chart B */
+.spender-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.spender-stat-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  background: var(--surface-subtle);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.spender-stat-card:hover {
+  background: #fff;
+  border-color: var(--border-strong);
+}
+
+.spender-stat-card.active-sang {
+  background: #f0f9ff;
+  border-color: var(--sang);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.spender-stat-card.active-phuong {
+  background: #fdf2f8;
+  border-color: var(--phuong);
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+}
+
+.spender-stat-card.active-shared {
+  background: #f0fdfa;
+  border-color: var(--shared);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.spender-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.spender-stat-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.spender-stat-pct {
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.spender-stat-val {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+.spender-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.spender-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.spender-stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--surface-subtle);
+  border-radius: 10px;
+  border: 1px solid #eef2f7;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 2px 5px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.legend-item:hover { background: rgba(15, 23, 42, 0.04); }
+.legend-item.muted { opacity: 0.35; text-decoration: line-through; }
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.chart-viewport {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 660px;
+}
+
+.bar-interactive {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.bar-interactive:hover { filter: brightness(0.92); }
+
+/* ---------- Floating Tooltip ---------- */
+.chart-tooltip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  padding: 11px 14px;
+  border-radius: 11px;
+  box-shadow: var(--shadow-lg);
+  font-size: 12.5px;
+  min-width: 225px;
+  max-width: 320px;
+  line-height: 1.45;
+}
+
+.tt-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tt-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  margin: 7px 0 3px;
+}
+
+.tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 2px 0;
+}
+
+.tt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+}
+
+.tt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tt-val {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tt-divider {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Tables ---------- */
+.history-header { align-items: center; }
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.history-filters .input-sm {
+  width: auto;
+  min-width: 132px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+#searchInput { min-width: 210px; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f3f9;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: #fafcff; }
+
+.data-table tfoot td {
+  background: #f3f6fb;
+  font-weight: 800;
+  border-top: 2px solid var(--border-strong);
+  padding: 11px 12px;
+}
+
+.summary-table th:first-child,
+.summary-table td:first-child {
+  position: sticky;
+  left: 0;
+  white-space: nowrap;
+  z-index: 2;
+}
+.summary-table thead th:first-child { background: var(--surface-subtle); }
+.summary-table tbody td:first-child { background: var(--surface); }
+.summary-table tfoot td:first-child { background: #f3f6fb; }
+
+.col-right {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.col-center { text-align: center !important; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-income { background: var(--income-bg); color: var(--income); }
+.pill-expense { background: var(--expense-bg); color: var(--expense); }
+.pill-saving { background: var(--saving-bg); color: var(--saving); }
+.pill-invest { background: var(--invest-bg); color: var(--invest); }
+.pill-subcat { background: #f1f5f9; color: var(--text-secondary); font-weight: 600; padding-left: 9px; }
+
+.table-actions { display: inline-flex; gap: 6px; }
+
+.empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+/* ---------- Modals ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 580px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modalIn 0.16s ease-out;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+.btn-close {
+  border: none;
+  background: var(--surface-subtle);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.btn-close:hover { background: var(--border); color: var(--text); }
+
+.modal-body {
+  padding: 18px 20px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.modal-desc {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--surface-subtle);
+}
+
+.add-cat-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-manage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cat-manage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fcfdff;
+}
+
+.cat-manage-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+
+/* Sync Modal Sections */
+.sync-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-subtle);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.sync-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sync-tab-btn.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.sync-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.sync-box h4 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.sync-box p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.sync-field { margin-bottom: 10px; }
+
+.sync-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.sync-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sync-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #065f46;
+}
+
+.sync-status-card.offline {
+  background: #f8fafc;
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.code-box {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  resize: vertical;
+  min-height: 74px;
+}
+
+.mini-steps {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.mini-steps li { margin-bottom: 4px; }
+
+.guide-steps { display: flex; flex-direction: column; gap: 14px; }
+.guide-item { display: flex; gap: 12px; align-items: flex-start; }
+
+.guide-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.guide-item p { margin: 3px 0 0; font-size: 13px; color: var(--text-secondary); }
+
+.guide-reset-box {
+  margin-top: 4px;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  background: #162032;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.18s ease-out;
+  max-width: 92vw;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .overview-top-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner { padding: 11px 14px; }
+  .nav-tabs-inner { padding: 0 10px; }
+  .main-content { padding: 14px 12px 40px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-balance { grid-column: 1 / -1; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .group-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spender-switcher { grid-template-columns: 1fr; }
+  .spender-summary-grid { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  .kpi-value { font-size: 18px; }
+  .sync-status-bar { display: none; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" id="brandCoupleIcon" aria-hidden="true"></div>
+          <div>
+            <h1 class="brand-title">Chi tiêu Sang Phương</h1>
+            <p class="brand-sub">Kiểm soát Thu – Chi – Tiết kiệm – Đầu tư theo ngày, tháng, năm</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- WHO IS USING THIS DEVICE -->
+          <div class="author-switcher" role="group" aria-label="Người đang nhập liệu" title="Chọn tên người đang dùng máy này">
+            <button type="button" class="author-btn active" data-author="Sang">
+              <span class="chibi-ico ico-sm" data-chibi="sang"></span>
+              <span>Sang</span>
+            </button>
+            <button type="button" class="author-btn" data-author="Phương">
+              <span class="chibi-ico ico-sm" data-chibi="phuong"></span>
+              <span>Phương</span>
+            </button>
+          </div>
+
+          <div class="period-filter" role="group" aria-label="Lọc theo thời gian">
+            <label class="select-wrap" title="Chọn năm">
+              <span class="select-label">Năm</span>
+              <select id="filterYear"></select>
+            </label>
+            <label class="select-wrap" title="Chọn tháng">
+              <span class="select-label">Tháng</span>
+              <select id="filterMonth">
+                <option value="all">Cả năm</option>
+                <option value="1">Tháng 1</option>
+                <option value="2">Tháng 2</option>
+                <option value="3">Tháng 3</option>
+                <option value="4">Tháng 4</option>
+                <option value="5">Tháng 5</option>
+                <option value="6">Tháng 6</option>
+                <option value="7">Tháng 7</option>
+                <option value="8">Tháng 8</option>
+                <option value="9">Tháng 9</option>
+                <option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option>
+                <option value="12">Tháng 12</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="header-actions">
+            <a class="btn btn-sheet" href="https://docs.google.com/spreadsheets/d/1xBfRYGDhssXYyj_1j7K8TKAKlfXnGl0fIEu9TNaNNIo/edit?usp=sharing" target="_blank" rel="noopener noreferrer" title="Mở trực tiếp bảng tính Google Sheets của gia đình">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              <span>Mở Sheet</span>
+            </a>
+            <button type="button" class="btn btn-ghost sync-btn" id="btnOpenSync" title="Kết nối Google Sheets & đồng bộ thời gian thực giữa 2 vợ chồng">
+              <span class="sync-dot" id="headerSyncDot"></span>
+              <span>Đồng bộ Sheets</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btnImportExcel" title="Nhập dữ liệu từ file Excel (.xlsx) hoặc sao lưu (.json)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Nhập</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btnExportCsv" title="Tải bảng dữ liệu dạng CSV mở bằng Excel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Xuất</span>
+            </button>
+            <button type="button" class="btn btn-icon" id="btnHelp" title="Hướng dẫn sử dụng cho người mới" aria-label="Hướng dẫn sử dụng">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </button>
+          </div>
+          <input type="file" id="excelFileInput" accept=".xlsx,.json" hidden />
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <div class="nav-tabs-inner">
+          <div class="nav-tabs-group">
+            <button type="button" class="nav-tab active" data-tab="overview">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Nhập liệu &amp; Biểu đồ</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="history">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Sổ chi tiết</span>
+              <span class="tab-badge" id="historyCountBadge">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="summary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="0.5"/><rect x="12" y="6" width="3" height="11" rx="0.5"/><rect x="17" y="13" width="3" height="4" rx="0.5"/></svg>
+              <span>Bảng tổng hợp tháng</span>
+            </button>
+          </div>
+          <div class="sync-status-bar" id="navSyncStatus">
+            <span>Lưu trên máy · Bấm "Đồng bộ Sheets" để tự ghi vào Google Sheets</span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- 5 KPI SUMMARY CARDS -->
+      <section class="kpi-grid" aria-label="Tổng quan 4 nhóm tài chính">
+        <article class="kpi-card kpi-income">
+          <div class="kpi-head">
+            <span class="kpi-label">Tổng Thu</span>
+            <span class="kpi-icon" aria-hidden="true"><span class="chibi-ico ico-md" data-chibi="thu"></span></span>
+          </div>
+          <div class="kpi-value" id="kpiIncome">0 đ</div>
+          <div class="kpi-meta" id="kpiIncomeMeta">0 khoản thu</div>
+        </article>
+
+        <article class="kpi-card kpi-expense">
+          <div class="kpi-head">
+            <span class="kpi-label">Tổng Chi</span>
+            <span class="kpi-icon" aria-hidden="true"><span class="chibi-ico ico-md" data-chibi="chi"></span></span>
+          </div>
+          <div class="kpi-value" id="kpiExpense">0 đ</div>
+          <div class="kpi-meta" id="kpiExpenseMeta">0 khoản chi</div>
+        </article>
+
+        <article class="kpi-card kpi-saving">
+          <div class="kpi-head">
+            <span class="kpi-label">Tiết kiệm</span>
+            <span class="kpi-icon" aria-hidden="true"><span class="chibi-ico ico-md" data-chibi="tietkiem"></span></span>
+          </div>
+          <div class="kpi-value" id="kpiSaving">0 đ</div>
+          <div class="kpi-meta" id="kpiSavingMeta">0 khoản tiết kiệm</div>
+        </article>
+
+        <article class="kpi-card kpi-invest">
+          <div class="kpi-head">
+            <span class="kpi-label">Đầu tư</span>
+            <span class="kpi-icon" aria-hidden="true"><span class="chibi-ico ico-md" data-chibi="dautu"></span></span>
+          </div>
+          <div class="kpi-value" id="kpiInvest">0 đ</div>
+          <div class="kpi-meta" id="kpiInvestMeta">0 khoản đầu tư</div>
+        </article>
+
+        <article class="kpi-card kpi-balance">
+          <div class="kpi-head">
+            <span class="kpi-label">Quỹ đang có</span>
+            <span class="kpi-icon" aria-hidden="true"><span class="chibi-ico ico-md" data-chibi="quy"></span></span>
+          </div>
+          <div class="kpi-value" id="kpiBalance">0 đ</div>
+          <div class="kpi-meta" id="kpiBalanceMeta">Thu − Chi − Tiết kiệm − Đầu tư</div>
+        </article>
+      </section>
+
+      <!-- TAB 1: OVERVIEW (ENTRY FORM + CHARTS A & B) -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="overview-top-grid">
+          <!-- DAILY ENTRY FORM -->
+          <div class="card entry-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="formHeading">Ghi chép thu chi hàng ngày</h2>
+                <p class="card-desc">Chọn nhóm, nhập số tiền và bấm Lưu — tự động ghi vào Google Sheets</p>
+              </div>
+              <button type="button" class="btn btn-text hidden" id="btnCancelEdit">Hủy sửa</button>
+            </div>
+
+            <form id="txForm" class="tx-form" autocomplete="off">
+              <input type="hidden" id="editingId" value="" />
+
+              <!-- 4 MAIN GROUPS -->
+              <div class="form-group">
+                <label class="form-label">1. Chọn nhóm chính</label>
+                <div class="group-switcher" role="radiogroup" aria-label="Nhóm chính">
+                  <button type="button" class="group-btn" data-group="Thu">
+                    <span class="chibi-ico ico-sm" data-chibi="thu"></span>
+                    <span>Thu</span>
+                  </button>
+                  <button type="button" class="group-btn active" data-group="Chi">
+                    <span class="chibi-ico ico-sm" data-chibi="chi"></span>
+                    <span>Chi</span>
+                  </button>
+                  <button type="button" class="group-btn" data-group="Tiết kiệm">
+                    <span class="chibi-ico ico-sm" data-chibi="tietkiem"></span>
+                    <span>Tiết kiệm</span>
+                  </button>
+                  <button type="button" class="group-btn" data-group="Đầu tư">
+                    <span class="chibi-ico ico-sm" data-chibi="dautu"></span>
+                    <span>Đầu tư</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SUB-CATEGORIES (VISIBLE WHEN GROUP == CHI) -->
+              <div class="form-group" id="subCategoryWrap">
+                <div class="form-label-row">
+                  <label class="form-label">2. Chọn đầu mục chi <span class="label-hint">(Sheet Data)</span></label>
+                  <button type="button" class="btn-link" id="btnManageCats">+ Quản lý mục</button>
+                </div>
+                <div class="category-chips" id="categoryChips" role="radiogroup" aria-label="Đầu mục chi"></div>
+              </div>
+
+              <!-- SPENDER SELECTOR (VISIBLE WHEN GROUP == CHI) -->
+              <div class="form-group" id="spenderWrap">
+                <label class="form-label">3. Người chi tiêu <span class="label-hint">(phân tách cá nhân &amp; chi tiêu chung)</span></label>
+                <div class="spender-switcher" role="radiogroup" aria-label="Người chi tiêu">
+                  <button type="button" class="spender-btn active" data-spender="Sang">
+                    <span class="chibi-ico ico-md" data-chibi="sang"></span>
+                    <span>Sang</span>
+                  </button>
+                  <button type="button" class="spender-btn" data-spender="Phương">
+                    <span class="chibi-ico ico-md" data-chibi="phuong"></span>
+                    <span>Phương</span>
+                  </button>
+                  <button type="button" class="spender-btn" data-spender="Chi tiêu chung">
+                    <span class="chibi-ico ico-couple-md" data-chibi="chung"></span>
+                    <span>Chi tiêu chung</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- AMOUNT + DATE -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="txAmount">Số tiền (VNĐ)</label>
+                  <div class="amount-input-wrap">
+                    <input type="text" id="txAmount" inputmode="numeric" placeholder="Ví dụ: 150.000" required />
+                    <span class="currency-suffix">đ</span>
+                  </div>
+                  <div class="quick-amounts" aria-label="Chọn nhanh số tiền">
+                    <button type="button" class="chip-amt" data-add="50000">+50k</button>
+                    <button type="button" class="chip-amt" data-add="100000">+100k</button>
+                    <button type="button" class="chip-amt" data-add="200000">+200k</button>
+                    <button type="button" class="chip-amt" data-add="500000">+500k</button>
+                    <button type="button" class="chip-amt" data-add="1000000">+1tr</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="txDate">Ngày giao dịch</label>
+                  <input type="date" id="txDate" required />
+                  <div class="quick-dates">
+                    <button type="button" class="chip-date" data-offset="0">Hôm nay</button>
+                    <button type="button" class="chip-date" data-offset="-1">Hôm qua</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TITLE & NOTE -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="txTitle">Khoản thu chi</label>
+                  <input type="text" id="txTitle" placeholder="Ví dụ: Ăn sáng, Đổ xăng, Lương tháng..." required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="txNote">Ghi chú <span class="label-hint">(không bắt buộc)</span></label>
+                  <input type="text" id="txNote" placeholder="Chi tiết thêm nếu cần..." />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg mode-expense" id="btnSubmitTx">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="btnSubmitLabel">Lưu khoản Chi</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnResetForm">Làm mới</button>
+                <span class="author-inline-note">
+                  Người nhập:
+                  <span class="chibi-ico ico-xs" id="formAuthorIco"></span>
+                  <strong id="formAuthorName">Sang</strong>
+                </span>
+              </div>
+            </form>
+          </div>
+
+          <!-- RECENT TRANSACTIONS -->
+          <div class="card recent-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ghi chép gần đây</h2>
+                <p class="card-desc" id="recentSubtitle">Các khoản mới nhất trong kỳ đang xem</p>
+              </div>
+              <button type="button" class="btn-link" id="btnViewAllHistory">Xem tất cả →</button>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+        </div>
+
+        <!-- CHART A: MONTHLY INCOME - EXPENSE - SAVING - INVEST -->
+        <section class="card chart-card" aria-labelledby="chartATitle">
+          <div class="card-header chart-header">
+            <div>
+              <div class="chart-badge-row">
+                <span class="chart-tag tag-a">Biểu đồ A</span>
+                <h2 class="card-title" id="chartATitle">Thu – Chi – Tiết kiệm – Đầu tư theo từng tháng</h2>
+              </div>
+              <p class="card-desc" id="chartASubtitle">So sánh tổng số tiền 4 nhóm chính theo từng tháng trong năm</p>
+            </div>
+            <div class="chart-controls">
+              <div class="segmented" role="group" aria-label="Chế độ hiển thị tháng">
+                <button type="button" class="seg-btn active" data-chart-range="12months">Đủ 12 tháng</button>
+                <button type="button" class="seg-btn" data-chart-range="activeOnly">Tháng có số liệu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-legend" id="chartALegend"></div>
+          <div class="chart-viewport" id="chartAContainer"></div>
+        </section>
+
+        <!-- CHART B: MONTHLY EXPENSE BREAKDOWN 100% STACKED BAR + WHO SPENT HOW MUCH -->
+        <section class="card chart-card" aria-labelledby="chartBTitle">
+          <div class="card-header chart-header">
+            <div>
+              <div class="chart-badge-row">
+                <span class="chart-tag tag-b">Biểu đồ B</span>
+                <h2 class="card-title" id="chartBTitle">Chi tiết khoản chi (%) &amp; Ai chi bao nhiêu theo từng tháng</h2>
+              </div>
+              <p class="card-desc" id="chartBSubtitle">Biểu đồ cột chồng 100% — xem cơ cấu đầu mục chi hoặc so sánh Sang, Phương &amp; Chi tiêu chung</p>
+            </div>
+            <div class="chart-controls">
+              <div class="segmented" role="group" aria-label="Chế độ xem Biểu đồ B">
+                <button type="button" class="seg-btn active" data-chart-b-mode="category">Theo đầu mục chi (%)</button>
+                <button type="button" class="seg-btn" data-chart-b-mode="spender">Ai chi bao nhiêu (%)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPENDER BREAKDOWN STRIP -->
+          <div class="spender-summary-grid" id="spenderSummaryGrid"></div>
+
+          <div class="chart-legend" id="chartBLegend"></div>
+          <div class="chart-viewport" id="chartBContainer"></div>
+        </section>
+      </section>
+
+      <!-- TAB 2: FULL TRANSACTION HISTORY -->
+      <section class="tab-panel" id="tab-history">
+        <div class="card">
+          <div class="card-header history-header">
+            <div>
+              <h2 class="card-title">Sổ chi tiết Thu – Chi – Tiết kiệm – Đầu tư</h2>
+              <p class="card-desc">Tìm kiếm, lọc theo ngày, nhóm chính, đầu mục chi hoặc người chi tiêu</p>
+            </div>
+            <div class="history-filters">
+              <input type="search" id="searchInput" class="input-sm" placeholder="Tìm theo tên khoản, ghi chú..." />
+              <input type="date" id="filterDay" class="input-sm" title="Lọc đúng 1 ngày" />
+              <select id="filterGroup" class="input-sm">
+                <option value="all">Tất cả 4 nhóm</option>
+                <option value="Thu">Thu</option>
+                <option value="Chi">Chi</option>
+                <option value="Tiết kiệm">Tiết kiệm</option>
+                <option value="Đầu tư">Đầu tư</option>
+              </select>
+              <select id="filterSubCat" class="input-sm">
+                <option value="all">Tất cả đầu mục chi</option>
+              </select>
+              <select id="filterSpender" class="input-sm">
+                <option value="all">Tất cả người chi</option>
+                <option value="Sang">Sang</option>
+                <option value="Phương">Phương</option>
+                <option value="Chi tiêu chung">Chi tiêu chung</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnClearFilters">Xóa lọc</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-center">STT</th>
+                  <th>Ngày</th>
+                  <th>Khoản thu chi</th>
+                  <th>Nhóm</th>
+                  <th>Đầu mục chi</th>
+                  <th>Người chi tiêu</th>
+                  <th class="col-right">Số tiền</th>
+                  <th>Ghi chú</th>
+                  <th class="col-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MONTHLY SUMMARY TABLE -->
+      <section class="tab-panel" id="tab-summary">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bảng tổng hợp theo tháng — Năm <span id="summaryYearLabel">2026</span></h2>
+              <p class="card-desc">Tổng hợp đầy đủ Thu, Tiết kiệm, Đầu tư, Tổng Chi, tách riêng ai chi bao nhiêu và tất cả đầu mục chi</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table summary-table" id="summaryTable">
+              <thead id="summaryTableHead"></thead>
+              <tbody id="summaryTableBody"></tbody>
+              <tfoot id="summaryTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING TOOLTIP FOR CHARTS -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- MODAL: SYNC & SHARE BETWEEN HUSBAND & WIFE -->
+  <div class="modal-backdrop hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="syncModalTitle">Đồng bộ thời gian thực — Google Sheets</h3>
+        <button type="button" class="btn-close" data-close-modal="syncModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="sync-tabs" role="tablist">
+          <button type="button" class="sync-tab-btn active" data-sync-tab="sheets">Google Sheets (Thời gian thực)</button>
+          <button type="button" class="sync-tab-btn" data-sync-tab="zalo">Gộp nhanh qua Zalo (Dự phòng)</button>
+        </div>
+
+        <!-- MODE 1: GOOGLE SHEETS REAL-TIME 2-WAY SYNC -->
+        <div id="syncPaneSheets">
+          <div class="sync-status-card offline" id="sheetsStatusCard">
+            <span id="sheetsStatusText">Chưa kết nối Google Sheets</span>
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="btnSyncNow">Tải mới</button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="btnPushLocalToSheets" title="Gộp các khoản đã lưu trên máy lên Google Sheet">Đẩy lên Sheet</button>
+            </div>
+          </div>
+
+          <div class="sync-box">
+            <h4>Kết nối trực tiếp Bảng tính của Sang &amp; Phương</h4>
+            <p>
+              Mọi khoản nhập trên web sẽ <strong>tự động ghi thẳng vào Google Sheets</strong> và đồng bộ 2 chiều mỗi 5 giây giữa 2 vợ chồng.
+              <a href="https://docs.google.com/spreadsheets/d/1xBfRYGDhssXYyj_1j7K8TKAKlfXnGl0fIEu9TNaNNIo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Mở Bảng tính →</a>
+            </p>
+            <div class="sync-field">
+              <label for="gsScriptUrl">URL Google Apps Script (kết thúc bằng <code>/exec</code>)</label>
+              <input type="url" id="gsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="sync-field">
+              <label for="gsSecretKey">Mã bí mật gia đình (khớp với <code>FAMILY_SECRET</code> trong Script)</label>
+              <input type="text" id="gsSecretKey" placeholder="Ví dụ: sangphuong2026" />
+            </div>
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnConnectSheets">Kết nối Google Sheets</button>
+              <button type="button" class="btn btn-sheet btn-sm hidden" id="btnCopyInviteLink">Copy link mở sẵn cho vợ/chồng</button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="btnCopySheetsSetup">Copy mã kết nối</button>
+              <button type="button" class="btn btn-text btn-sm hidden" id="btnDisconnectSheets">Ngắt kết nối</button>
+            </div>
+            <ol class="mini-steps">
+              <li>Mở Google Sheet ở link trên → chọn <strong>Tiện ích mở rộng → Apps Script</strong>.</li>
+              <li>Xóa code cũ, dán toàn bộ file <code>google-apps-script.gs</code> → bấm Lưu (Ctrl+S).</li>
+              <li>Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <em>Tôi</em>, Quyền truy cập: <em>Bất kỳ ai</em>) → Copy link <code>.../exec</code> dán vào ô trên.</li>
+            </ol>
+          </div>
+
+          <div class="sync-box">
+            <h4>Máy vợ/chồng: Dán mã kết nối nhanh (1 bước là xong)</h4>
+            <div class="add-cat-row" style="margin-bottom:0">
+              <input type="text" id="quickSheetsTokenInput" placeholder="Dán mã CTSPGS:... nhận từ Zalo vào đây..." />
+              <button type="button" class="btn btn-primary btn-sm" id="btnApplySheetsToken">Kết nối</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: BACKUP ZALO MERGE -->
+        <div id="syncPaneZalo" class="hidden">
+          <div class="sync-box">
+            <h4>Bước 1 — Gửi dữ liệu mới của bạn sang máy vợ/chồng</h4>
+            <p>Dùng khi không có mạng hoặc chưa kịp cài Google Sheets. Bấm copy mã hoặc tải file gửi qua Zalo:</p>
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnCopySyncCode">Copy mã đồng bộ gửi Zalo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadSyncFile">Tải file đồng bộ (.json)</button>
+            </div>
+          </div>
+
+          <div class="sync-box">
+            <h4>Bước 2 — Nhận &amp; Gộp thông minh (Không làm mất dữ liệu của ai)</h4>
+            <p>Dán mã đồng bộ nhận từ Zalo vào ô dưới hoặc chọn file <code>.json</code>:</p>
+            <div class="sync-field">
+              <textarea id="pasteSyncCode" class="code-box" placeholder="Dán mã đồng bộ nhận từ Zalo vào đây..."></textarea>
+            </div>
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnMergeCode">Gộp mã này ngay</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnPickMergeFile">Chọn file .json để gộp</button>
+            </div>
+            <input type="file" id="mergeFileInput" accept=".json" hidden />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="syncModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE SUB-CATEGORIES -->
+  <div class="modal-backdrop hidden" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="catModalTitle">Quản lý đầu mục trong nhóm Chi</h3>
+        <button type="button" class="btn-close" data-close-modal="catModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Danh sách lấy trực tiếp từ Sheet <strong>Data</strong> trong Google Sheets. Thêm đầu mục mới tại đây sẽ tự đồng bộ vào Sheet Data.</p>
+        <div class="add-cat-row">
+          <input type="text" id="newCatInput" placeholder="Tên đầu mục mới (vd: Con cái, Biếu tặng...)" />
+          <button type="button" class="btn btn-primary" id="btnAddCat">Thêm</button>
+        </div>
+        <ul class="cat-manage-list" id="catManageList"></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="catModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK GUIDE FOR BEGINNERS -->
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="helpModalTitle">Hướng dẫn nhanh — Chi tiêu Sang Phương</h3>
+        <button type="button" class="btn-close" data-close-modal="helpModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body guide-steps">
+        <div class="guide-item">
+          <span class="guide-num">1</span>
+          <div>
+            <strong>Nhập chi tiêu mỗi ngày trong 5 giây</strong>
+            <p>Chọn 1 trong 4 nhóm (<strong>Thu</strong>, <strong>Chi</strong>, <strong>Tiết kiệm</strong>, <strong>Đầu tư</strong>). Với nhóm <strong>Chi</strong>, chọn thêm đầu mục chi (Sheet Data) và <strong>Người chi tiêu</strong> (<em>Sang</em>, <em>Phương</em> hoặc <em>Chi tiêu chung</em>), nhập số tiền rồi bấm <strong>Lưu</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">2</span>
+          <div>
+            <strong>Theo dõi Biểu đồ A &amp; Biểu đồ B</strong>
+            <p><strong>Biểu đồ A</strong> so sánh Thu – Chi – Tiết kiệm – Đầu tư từng tháng. <strong>Biểu đồ B</strong> hiển thị cột 100% cơ cấu từng khoản chi và ai chi bao nhiêu (bấm vào thẻ <em>Sang / Phương / Chi tiêu chung</em> để lọc nhanh).</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">3</span>
+          <div>
+            <strong>Đồng bộ thời gian thực qua Google Sheets</strong>
+            <p>Bấm <strong>Đồng bộ Sheets</strong> để kết nối bảng tính. Từ đó, mỗi khoản nhập ở web sẽ tự động ghi vào Google Sheets và tự cập nhật giữa máy của Sang và Phương mỗi 5 giây.</p>
+          </div>
+        </div>
+        <div class="guide-reset-box">
+          <span>Muốn xóa dữ liệu tạm trên trình duyệt máy này (không xóa trên Google Sheets)?</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnClearLocalData">Xóa cache trên máy</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="helpModal">Đã hiểu!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* ==========================================================================
+   Chi tiêu Sang Phương — Family Finance & Real-Time Google Sheets Sync Engine
+   4 Main Groups: Thu | Chi | Tiết kiệm | Đầu tư
+   Spenders (for Chi): Sang | Phương | Chi tiêu chung
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STORAGE_TX_KEY = 'ctsp_transactions_v3';
+  const STORAGE_TX_LEGACY_KEY = 'ctsp_transactions_v2';
+  const STORAGE_CATS_KEY = 'ctsp_expense_categories_v2';
+  const STORAGE_TOMBSTONES_KEY = 'ctsp_tombstones_v2';
+  const STORAGE_AUTHOR_KEY = 'ctsp_author_v1';
+  const STORAGE_GSHEETS_KEY = 'ctsp_gsheets_sync_v2';
+
+  // Exact sub-categories from Google Sheet "Data" (B2:B10)
+  const DEFAULT_EXPENSE_CATEGORIES = [
+    'Ăn uống',
+    'Nhà ở',
+    'Đi lại',
+    'Mua sắm',
+    'Sức khỏe',
+    'Học tập',
+    'Giải trí',
+    'Lễ, Cưới hỏi',
+    'Khác',
+  ];
+
+  const CATEGORY_COLOR_MAP = {
+    'Ăn uống': '#f59e0b',
+    'Nhà ở': '#0ea5e9',
+    'Đi lại': '#14b8a6',
+    'Mua sắm': '#ec4899',
+    'Sức khỏe': '#10b981',
+    'Học tập': '#6366f1',
+    'Giải trí': '#8b5cf6',
+    'Lễ, Cưới hỏi': '#f43f5e',
+    'Khác': '#64748b',
+  };
+
+  const EXTRA_COLORS = [
+    '#d97706', '#0284c7', '#059669', '#db2777', '#7c3aed', '#dc2626', '#475569', '#0891b2',
+  ];
+
+  // ---------- Custom Cute Chibi SVG Icons ----------
+  const CHIBI_SVGS = {
+    thu: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16" fill="#d1fae5" stroke="#10b981" stroke-width="2"/><circle cx="18" cy="18" r="12.5" fill="#10b981"/><ellipse cx="14" cy="11.5" rx="4.5" ry="2.2" transform="rotate(-24 14 11.5)" fill="#6ee7b7" opacity="0.65"/><rect x="15.3" y="10.2" width="5.4" height="15.6" rx="2.7" fill="#ffffff"/><rect x="10.2" y="15.3" width="15.6" height="5.4" rx="2.7" fill="#ffffff"/><path d="M29 5.5L30 8L32.5 9L30 10L29 12.5L28 10L25.5 9L28 8L29 5.5Z" fill="#f59e0b"/><circle cx="7.5" cy="27.5" r="2" fill="#34d399"/></svg>`,
+    chi: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/><circle cx="18" cy="18" r="12.5" fill="#f43f5e"/><ellipse cx="14" cy="11.5" rx="4.5" ry="2.2" transform="rotate(-24 14 11.5)" fill="#fda4af" opacity="0.65"/><rect x="9.8" y="15.2" width="16.4" height="5.6" rx="2.8" fill="#ffffff"/><circle cx="28.5" cy="9" r="2.2" fill="#fb7185"/></svg>`,
+    tietkiem: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/><path d="M14 10.5L12.5 7.5C12.2 6.8 12.9 6.2 13.6 6.5L16.4 7.8L18 6L19.6 7.8L22.4 6.5C23.1 6.2 23.8 6.8 23.5 7.5L22 10.5H14Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/><path d="M13.5 11.5C9.2 14 8 19.5 8.5 23.5C9 27.2 12.5 29.5 18 29.5C23.5 29.5 27 27.2 27.5 23.5C28 19.5 26.8 14 22.5 11.5H13.5Z" fill="#fde047" stroke="#d97706" stroke-width="1.6"/><rect x="13" y="10.2" width="10" height="2.8" rx="1.4" fill="#0284c7"/><circle cx="14.6" cy="20.2" r="1.25" fill="#78350f"/><circle cx="21.4" cy="20.2" r="1.25" fill="#78350f"/><ellipse cx="12.7" cy="22" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.7"/><ellipse cx="23.3" cy="22" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.7"/><path d="M16.2 21.8C16.8 22.9 19.2 22.9 19.8 21.8" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/><circle cx="27.2" cy="26.5" r="4.2" fill="#fbbf24" stroke="#b45309" stroke-width="1.3"/><text x="27.2" y="28.6" text-anchor="middle" font-size="6.2" font-weight="900" fill="#92400e">$</text></svg>`,
+    dautu: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/><circle cx="18" cy="18" r="12.5" fill="#7c3aed"/><text x="13" y="23.2" text-anchor="middle" font-size="14.5" font-weight="900" fill="#fde047" stroke="#5b21b6" stroke-width="0.6" font-family="Arial, sans-serif">$</text><text x="22.5" y="21.2" text-anchor="middle" font-size="14.5" font-weight="900" fill="#ffffff" stroke="#5b21b6" stroke-width="0.5" font-family="Arial, sans-serif">$</text><path d="M28.5 5L29.5 7.5L32 8.5L29.5 9.5L28.5 12L27.5 9.5L25 8.5L27.5 7.5L28.5 5Z" fill="#facc15"/></svg>`,
+    quy: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/><rect x="8.5" y="12" width="19" height="13.5" rx="4" fill="#334155"/><path d="M11 12V10.5C11 9.1 12.1 8 13.5 8H22.5C23.9 8 25 9.1 25 10.5V12" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/><rect x="21" y="16.2" width="7.5" height="5" rx="2.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.2"/><circle cx="24" cy="18.7" r="1.2" fill="#ffffff"/><circle cx="13.5" cy="18.2" r="1.1" fill="#ffffff"/><circle cx="17.8" cy="18.2" r="1.1" fill="#ffffff"/><path d="M14.5 20.4C15.1 21.2 16.2 21.2 16.8 20.4" stroke="#fde047" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+    sang: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/><path d="M8.5 31C9.5 25.8 13 23.8 18 23.8C23 23.8 26.5 25.8 27.5 31" fill="#0284c7"/><path d="M15.2 24L18 27.2L20.8 24" fill="#ffffff"/><rect x="15.8" y="21.5" width="4.4" height="3.2" rx="1.5" fill="#fed7aa"/><circle cx="9.6" cy="17.2" r="2.1" fill="#fed7aa"/><circle cx="26.4" cy="17.2" r="2.1" fill="#fed7aa"/><circle cx="18" cy="16.5" r="8.2" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/><path d="M9.6 15.8C9.4 10.2 13.2 7 18 7C23 7 26.6 10.2 26.4 15.8C25.2 13.3 23.3 12 20.8 12.2C19.5 11.2 16.8 11.2 15.2 12.6C13.2 12.3 11 13.6 9.6 15.8Z" fill="#1e293b"/><circle cx="14.8" cy="16.6" r="1.35" fill="#1e293b"/><circle cx="21.2" cy="16.6" r="1.35" fill="#1e293b"/><circle cx="15.2" cy="16.1" r="0.45" fill="#ffffff"/><circle cx="21.6" cy="16.1" r="0.45" fill="#ffffff"/><ellipse cx="12.6" cy="18.6" rx="1.6" ry="0.95" fill="#fda4af" opacity="0.8"/><ellipse cx="23.4" cy="18.6" rx="1.6" ry="0.95" fill="#fda4af" opacity="0.8"/><path d="M15.8 19.6C16.7 21 19.3 21 20.2 19.6" stroke="#9a3412" stroke-width="1.35" stroke-linecap="round"/></svg>`,
+    phuong: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16.5" fill="#fce7f3" stroke="#f472b6" stroke-width="1.8"/><path d="M8.5 17C8.5 10.5 12.5 7 18 7C23.5 7 27.5 10.5 27.5 17V24.5C27.5 26.2 25.8 27 24.2 26.5H11.8C10.2 27 8.5 26.2 8.5 24.5V17Z" fill="#4a2511"/><path d="M9 31.2C10 26 13.2 24 18 24C22.8 24 26 26 27 31.2" fill="#ec4899"/><path d="M15 24.2C16 26.2 20 26.2 21 24.2" fill="#fbcfe8"/><rect x="16" y="21.5" width="4" height="3.2" rx="1.5" fill="#fed7aa"/><circle cx="18" cy="16.8" r="7.8" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/><path d="M10.2 16C10.4 10.8 13.8 8.2 18 8.2C22.2 8.2 25.6 10.8 25.8 16C24.2 13.4 22.3 12.5 20.5 13C19.2 11.8 16.8 11.8 15.5 13C13.7 12.5 11.8 13.4 10.2 16Z" fill="#4a2511"/><circle cx="24.2" cy="11.2" r="2.2" fill="#f43f5e"/><circle cx="26.5" cy="12.2" r="1.7" fill="#fb7185"/><circle cx="25.2" cy="11.7" r="0.9" fill="#fde047"/><circle cx="14.9" cy="16.9" r="1.4" fill="#1e293b"/><circle cx="21.1" cy="16.9" r="1.4" fill="#1e293b"/><circle cx="15.3" cy="16.3" r="0.5" fill="#ffffff"/><circle cx="21.5" cy="16.3" r="0.5" fill="#ffffff"/><ellipse cx="12.8" cy="18.9" rx="1.7" ry="1" fill="#fb7185" opacity="0.8"/><ellipse cx="23.2" cy="18.9" rx="1.7" ry="1" fill="#fb7185" opacity="0.8"/><path d="M16 19.8C16.8 21.1 19.2 21.1 20 19.8" stroke="#be185d" stroke-width="1.35" stroke-linecap="round"/></svg>`,
+    chung: `<svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="45" height="33" rx="16.5" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.8"/><path d="M6.8 31C7.6 26.5 10.4 24.8 14.5 24.8C18.6 24.8 21.4 26.5 22.2 31" fill="#0284c7"/><circle cx="14.5" cy="17.5" r="6.8" fill="#ffedd5" stroke="#fdba74" stroke-width="0.9"/><path d="M7.8 16.8C7.8 12.2 10.8 9.6 14.7 9.6C18.7 9.6 21.4 12.2 21.2 16.8C20 14.7 18.2 13.8 16 14C14.5 13 12.5 13.2 11.2 14.4C9.8 14.2 8.6 15.2 7.8 16.8Z" fill="#1e293b"/><circle cx="12.2" cy="17.8" r="1.1" fill="#1e293b"/><circle cx="16.8" cy="17.8" r="1.1" fill="#1e293b"/><ellipse cx="10.4" cy="19.3" rx="1.2" ry="0.7" fill="#fda4af" opacity="0.8"/><ellipse cx="18.6" cy="19.3" rx="1.2" ry="0.7" fill="#fda4af" opacity="0.8"/><path d="M13 20.2C13.7 21.2 15.3 21.2 16 20.2" stroke="#9a3412" stroke-width="1.2" stroke-linecap="round"/><path d="M26 17.5C26 12.4 29.2 9.6 33.5 9.6C37.8 9.6 41 12.4 41 17.5V23.8C41 25 39.8 25.6 38.6 25.3H28.4C27.2 25.6 26 25 26 23.8V17.5Z" fill="#4a2511"/><path d="M26 31C26.8 26.5 29.4 24.8 33.5 24.8C37.6 24.8 40.2 26.5 41 31" fill="#ec4899"/><circle cx="33.5" cy="17.8" r="6.5" fill="#ffedd5" stroke="#fdba74" stroke-width="0.9"/><path d="M27.1 17.2C27.3 12.9 30 10.8 33.5 10.8C37 10.8 39.7 12.9 39.9 17.2C38.5 15 36.8 14.2 35.3 14.6C34.2 13.7 32.8 13.7 31.7 14.6C30.2 14.2 28.5 15 27.1 17.2Z" fill="#4a2511"/><circle cx="38.5" cy="13.2" r="1.7" fill="#f43f5e"/><circle cx="31.2" cy="18" r="1.1" fill="#1e293b"/><circle cx="35.8" cy="18" r="1.1" fill="#1e293b"/><ellipse cx="29.4" cy="19.5" rx="1.2" ry="0.7" fill="#fb7185" opacity="0.8"/><ellipse cx="37.6" cy="19.5" rx="1.2" ry="0.7" fill="#fb7185" opacity="0.8"/><path d="M32 20.4C32.7 21.3 34.3 21.3 35 20.4" stroke="#be185d" stroke-width="1.2" stroke-linecap="round"/><path d="M24 12.6C24 12.6 20.6 10.2 20.6 8.2C20.6 7.1 21.5 6.3 22.5 6.3C23.2 6.3 23.7 6.7 24 7.3C24.3 6.7 24.8 6.3 25.5 6.3C26.5 6.3 27.4 7.1 27.4 8.2C27.4 10.2 24 12.6 24 12.6Z" fill="#f43f5e"/></svg>`,
+  };
+
+  function chibiHTML(key, sizeClass = 'ico-sm') {
+    const cls = key === 'chung'
+      ? (sizeClass === 'ico-xs' ? 'ico-couple-xs' : sizeClass === 'ico-sm' ? 'ico-couple-sm' : sizeClass === 'ico-lg' ? 'ico-couple-lg' : 'ico-couple-md')
+      : sizeClass;
+    return `<span class="chibi-ico ${cls}">${CHIBI_SVGS[key] || ''}</span>`;
+  }
+
+  function hydrateStaticChibiIcons() {
+    document.querySelectorAll('[data-chibi]').forEach((el) => {
+      el.innerHTML = CHIBI_SVGS[el.dataset.chibi] || '';
+    });
+    const brandIco = $('brandCoupleIcon');
+    if (brandIco) brandIco.innerHTML = chibiHTML('chung', 'ico-lg');
+  }
+
+  const GROUP_META = {
+    'Thu': { label: 'Thu', short: 'Thu', color: '#0f9d6e', bg: '#ecfdf5', pillClass: 'pill-income', amtClass: 'amt-income', prefix: '+', chibi: 'thu' },
+    'Chi': { label: 'Chi', short: 'Chi', color: '#e5484d', bg: '#fff1f2', pillClass: 'pill-expense', amtClass: 'amt-expense', prefix: '−', chibi: 'chi' },
+    'Tiết kiệm': { label: 'Tiết kiệm', short: 'Tiết kiệm', color: '#0284c7', bg: '#f0f9ff', pillClass: 'pill-saving', amtClass: 'amt-saving', prefix: '', chibi: 'tietkiem' },
+    'Đầu tư': { label: 'Đầu tư', short: 'Đầu tư', color: '#7c3aed', bg: '#f5f3ff', pillClass: 'pill-invest', amtClass: 'amt-invest', prefix: '', chibi: 'dautu' },
+  };
+
+  const SPENDERS = [
+    { key: 'Sang', label: 'Sang', short: 'Sang', color: '#0284c7', tagClass: 'sang', activeCardClass: 'active-sang', chibi: 'sang' },
+    { key: 'Phương', label: 'Phương', short: 'Phương', color: '#db2777', tagClass: 'phuong', activeCardClass: 'active-phuong', chibi: 'phuong' },
+    { key: 'Chi tiêu chung', label: 'Chi tiêu chung', short: 'Chung', color: '#0d9488', tagClass: 'shared', activeCardClass: 'active-shared', chibi: 'chung' },
+  ];
+
+  const SPENDER_MAP = Object.fromEntries(SPENDERS.map((s) => [s.key, s]));
+
+  const SEED_TS = 1796342400000;
+  // Mặc định để trống để bảo mật khi đưa lên GitHub Pages;
+  // dữ liệu thật tự đồng bộ từ Google Sheets gia đình.
+  const DEFAULT_TRANSACTIONS = [];
+
+  // ---------- Application State ----------
+  const state = {
+    transactions: [],
+    tombstones: {},
+    categories: [],
+    currentAuthor: 'Sang',
+    selectedGroup: 'Chi',
+    selectedSubCategory: 'Ăn uống',
+    selectedSpender: 'Sang',
+    filterYear: new Date().getFullYear(),
+    filterMonth: 'all',
+    chartRangeMode: '12months',
+    chartBMode: 'category', // 'category' | 'spender'
+    chartBSpenderFilter: 'all', // 'all' | 'Sang' | 'Phương' | 'Chi tiêu chung'
+    hiddenSeriesA: new Set(),
+    highlightedCatB: null,
+    activeTab: 'overview',
+    sheets: { scriptUrl: '', secret: '' },
+    sheetsName: '',
+    sheetsState: 'offline', // 'offline' | 'online' | 'syncing' | 'error'
+    sheetsErrorMsg: '',
+    lastSyncAt: null,
+  };
+
+  let sheetsPollTimer = null;
+  let sheetsSyncInFlight = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Formatting Helpers ----------
+  function formatVND(num) {
+    return Math.round(Number(num) || 0).toLocaleString('vi-VN') + ' đ';
+  }
+
+  function formatCompact(num) {
+    const abs = Math.abs(num);
+    if (abs === 0) return '0';
+    if (abs >= 1e9) return trimZero((num / 1e9).toFixed(1)) + 'tỷ';
+    if (abs >= 1e6) return trimZero((num / 1e6).toFixed(1)) + 'tr';
+    if (abs >= 1e3) return trimZero((num / 1e3).toFixed(0)) + 'k';
+    return String(Math.round(num));
+  }
+
+  function trimZero(str) {
+    return str.replace(/\.0$/, '').replace('.', ',');
+  }
+
+  function formatDateVN(isoDate) {
+    if (!isoDate) return '';
+    const parts = isoDate.split('-');
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+  }
+
+  function getTodayISO(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function parseDateParts(isoDate) {
+    const [y, m, d] = (isoDate || '').split('-').map(Number);
+    return { year: y || 0, month: m || 0, day: d || 0 };
+  }
+
+  function normalizeGroup(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (s === 'thu') return 'Thu';
+    if (s === 'chi') return 'Chi';
+    if (s.includes('tiết kiệm') || s.includes('tiet kiem')) return 'Tiết kiệm';
+    if (s.includes('đầu tư') || s.includes('dau tu')) return 'Đầu tư';
+    return 'Chi';
+  }
+
+  function normalizeSpender(raw, fallback = 'Chi tiêu chung') {
+    const s = String(raw || '').trim().toLowerCase();
+    if (s === 'sang') return 'Sang';
+    if (s === 'phương' || s === 'phuong') return 'Phương';
+    if (s.includes('chung')) return 'Chi tiêu chung';
+    return fallback;
+  }
+
+  function normalizeAuthor(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    return (s === 'phương' || s === 'phuong') ? 'Phương' : 'Sang';
+  }
+
+  function getCategoryColor(catName) {
+    if (CATEGORY_COLOR_MAP[catName]) return CATEGORY_COLOR_MAP[catName];
+    const idx = Math.max(0, state.categories.indexOf(catName));
+    return EXTRA_COLORS[idx % EXTRA_COLORS.length];
+  }
+
+  function escapeHTML(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function parseAmountInput(raw) {
+    const digits = String(raw || '').replace(/[^\d]/g, '');
+    return digits ? Number(digits) : 0;
+  }
+
+  function formatAmountInput(num) {
+    return num ? Number(num).toLocaleString('vi-VN') : '';
+  }
+
+  function encodeUTF8Base64(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin);
+  }
+
+  function decodeUTF8Base64(b64) {
+    const bin = atob(b64.trim());
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function normalizeTx(raw) {
+    const group = normalizeGroup(raw.group);
+    const author = normalizeAuthor(raw.author);
+    return {
+      id: String(raw.id),
+      date: String(raw.date || getTodayISO(0)),
+      title: String(raw.title || '').trim(),
+      amount: Number(raw.amount) || 0,
+      group,
+      subCategory: group === 'Chi' ? String(raw.subCategory || 'Khác').trim() : '',
+      spender: group === 'Chi' ? normalizeSpender(raw.spender || raw.author, 'Chi tiêu chung') : '',
+      note: String(raw.note || '').trim(),
+      author,
+      updatedAt: Number(raw.updatedAt) || SEED_TS,
+    };
+  }
+
+  // ---------- Storage ----------
+  function loadState() {
+    try {
+      const savedAuthor = localStorage.getItem(STORAGE_AUTHOR_KEY);
+      if (savedAuthor === 'Sang' || savedAuthor === 'Phương') {
+        state.currentAuthor = savedAuthor;
+        state.selectedSpender = savedAuthor;
+      }
+    } catch {}
+
+    try {
+      const savedCats = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY));
+      state.categories = Array.isArray(savedCats) && savedCats.length > 0
+        ? savedCats
+        : [...DEFAULT_EXPENSE_CATEGORIES];
+    } catch {
+      state.categories = [...DEFAULT_EXPENSE_CATEGORIES];
+    }
+
+    try {
+      const savedTomb = JSON.parse(localStorage.getItem(STORAGE_TOMBSTONES_KEY));
+      state.tombstones = savedTomb && typeof savedTomb === 'object' ? savedTomb : {};
+    } catch {
+      state.tombstones = {};
+    }
+
+    try {
+      const rawV3 = localStorage.getItem(STORAGE_TX_KEY);
+      const rawLegacy = localStorage.getItem(STORAGE_TX_LEGACY_KEY);
+      const parsed = rawV3 ? JSON.parse(rawV3) : (rawLegacy ? JSON.parse(rawLegacy) : null);
+      if (Array.isArray(parsed)) {
+        state.transactions = parsed.map(normalizeTx);
+      } else {
+        state.transactions = DEFAULT_TRANSACTIONS.map(normalizeTx);
+        saveLocalData();
+      }
+    } catch {
+      state.transactions = DEFAULT_TRANSACTIONS.map(normalizeTx);
+    }
+
+    try {
+      const savedSheets = JSON.parse(localStorage.getItem(STORAGE_GSHEETS_KEY) || localStorage.getItem('ctsp_gsheets_sync_v1'));
+      if (savedSheets && savedSheets.scriptUrl && savedSheets.secret) {
+        state.sheets = savedSheets;
+      }
+    } catch {}
+
+    // Auto-detect invite config in URL hash (#gsync=...)
+    try {
+      if (location.hash && location.hash.startsWith('#gsync=')) {
+        const cfg = decodeUTF8Base64(location.hash.slice(7));
+        if (cfg && cfg.scriptUrl && cfg.secret) {
+          state.sheets = { scriptUrl: String(cfg.scriptUrl).trim(), secret: String(cfg.secret).trim() };
+          localStorage.setItem(STORAGE_GSHEETS_KEY, JSON.stringify(state.sheets));
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      }
+    } catch {}
+
+    const years = getAvailableYears();
+    const currentYear = new Date().getFullYear();
+    state.filterYear = years.includes(currentYear) ? currentYear : years[0];
+    state.selectedSubCategory = state.categories[0] || 'Ăn uống';
+  }
+
+  function saveLocalData() {
+    localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(state.transactions));
+    localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.categories));
+    localStorage.setItem(STORAGE_TOMBSTONES_KEY, JSON.stringify(state.tombstones));
+  }
+
+  function buildSyncPayload() {
+    return {
+      v: 3,
+      exportedAt: Date.now(),
+      exportedBy: state.currentAuthor,
+      categories: state.categories,
+      transactions: state.transactions,
+      tombstones: state.tombstones,
+    };
+  }
+
+  // ---------- Smart Two-Way Merge (for Zalo backup / JSON) ----------
+  function mergeRemotePayload(remote) {
+    if (!remote || typeof remote !== 'object') return { added: 0, updated: 0, removed: 0, changed: false };
+
+    const remoteTxs = Array.isArray(remote.transactions) ? remote.transactions : [];
+    const remoteTombs = remote.tombstones && typeof remote.tombstones === 'object' ? remote.tombstones : {};
+    const remoteCats = Array.isArray(remote.categories) ? remote.categories : [];
+
+    let changed = false;
+
+    remoteCats.forEach((c) => {
+      const clean = String(c || '').trim();
+      if (clean && !state.categories.includes(clean)) {
+        state.categories.push(clean);
+        changed = true;
+      }
+    });
+
+    const mergedTombs = { ...state.tombstones };
+    Object.keys(remoteTombs).forEach((id) => {
+      const rDel = Number(remoteTombs[id]) || 0;
+      if (!mergedTombs[id] || rDel > mergedTombs[id]) {
+        mergedTombs[id] = rDel;
+        changed = true;
+      }
+    });
+
+    const map = new Map();
+    state.transactions.forEach((t) => map.set(t.id, t));
+
+    let added = 0, updated = 0, removed = 0;
+
+    remoteTxs.forEach((raw) => {
+      if (!raw || !raw.id) return;
+      const rTx = normalizeTx(raw);
+      if (!rTx.title || rTx.amount <= 0) return;
+
+      const delAt = mergedTombs[rTx.id] || 0;
+      if (delAt >= rTx.updatedAt) return;
+
+      const existing = map.get(rTx.id);
+      if (!existing) {
+        map.set(rTx.id, rTx);
+        added++;
+        changed = true;
+      } else if (rTx.updatedAt > (existing.updatedAt || 0)) {
+        map.set(rTx.id, rTx);
+        updated++;
+        changed = true;
+      }
+    });
+
+    const finalList = [];
+    map.forEach((tx, id) => {
+      const delAt = mergedTombs[id] || 0;
+      if (delAt >= (tx.updatedAt || 0)) {
+        removed++;
+        changed = true;
+      } else {
+        finalList.push(tx);
+      }
+    });
+
+    state.transactions = finalList;
+    state.tombstones = mergedTombs;
+    if (changed) saveLocalData();
+
+    return { added, updated, removed, changed };
+  }
+
+  // ---------- Google Sheets Real-Time 2-Way Sync ----------
+  function isSheetsConfigured() {
+    return Boolean(state.sheets.scriptUrl && state.sheets.secret);
+  }
+
+  function updateSheetsStatusUI() {
+    const dot = $('headerSyncDot');
+    const navStatus = $('navSyncStatus');
+    const card = $('sheetsStatusCard');
+    const cardText = $('sheetsStatusText');
+    const btnNow = $('btnSyncNow');
+    const btnPush = $('btnPushLocalToSheets');
+    const btnInvite = $('btnCopyInviteLink');
+    const btnCopy = $('btnCopySheetsSetup');
+    const btnDisc = $('btnDisconnectSheets');
+
+    dot.className = 'sync-dot';
+    if (!isSheetsConfigured()) {
+      navStatus.innerHTML = '<span>Lưu trên máy · Bấm "Đồng bộ Sheets" để tự ghi vào Google Sheets</span>';
+      card.classList.add('offline');
+      card.style.background = '';
+      card.style.borderColor = '';
+      card.style.color = '';
+      cardText.textContent = 'Chưa kết nối Google Sheets';
+      [btnNow, btnPush, btnInvite, btnCopy, btnDisc].forEach((b) => b.classList.add('hidden'));
+      return;
+    }
+
+    [btnNow, btnPush, btnInvite, btnCopy, btnDisc].forEach((b) => b.classList.remove('hidden'));
+    card.classList.remove('offline');
+
+    const timeStr = state.lastSyncAt
+      ? new Date(state.lastSyncAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      : '';
+
+    if (state.sheetsState === 'syncing') {
+      dot.classList.add('syncing');
+      card.style.background = '';
+      card.style.borderColor = '';
+      card.style.color = '';
+      navStatus.innerHTML = '<span>Đang đồng bộ thời gian thực với Google Sheets...</span>';
+      cardText.textContent = 'Đang đồng bộ Google Sheets...';
+    } else if (state.sheetsState === 'error') {
+      dot.classList.add('error');
+      card.style.background = '#fff1f2';
+      card.style.borderColor = '#fecdd3';
+      card.style.color = '#b91c1c';
+      navStatus.innerHTML = '<span style="color:#e5484d">Lỗi đồng bộ Sheets — bấm "Đồng bộ Sheets" để kiểm tra</span>';
+      cardText.textContent = state.sheetsErrorMsg || 'Không kết nối được Google Sheets';
+    } else {
+      dot.classList.add('online');
+      card.style.background = '';
+      card.style.borderColor = '';
+      card.style.color = '';
+      const label = state.sheetsName ? state.sheetsName : 'Google Sheets';
+      navStatus.innerHTML = `<span style="color:#0f9d6e;font-weight:700">● Đang đồng bộ: ${escapeHTML(label)}</span>${timeStr ? `<span>(cập nhật ${timeStr})</span>` : ''}`;
+      cardText.textContent = `Đã nối "${label}"${timeStr ? ' · Cập nhật ' + timeStr : ''}`;
+    }
+  }
+
+  function applySheetsSnapshot(data) {
+    if (!data || !data.ok) return false;
+    if (data.sheetName) state.sheetsName = String(data.sheetName);
+
+    if (Array.isArray(data.categories) && data.categories.length > 0) {
+      state.categories = data.categories.map((c) => String(c || '').trim()).filter(Boolean);
+    }
+    if (Array.isArray(data.transactions)) {
+      state.transactions = data.transactions.map((t) => normalizeTx({ ...t, updatedAt: Number(t.updatedAt) || Date.now() }));
+    }
+    saveLocalData();
+    return true;
+  }
+
+  function explainSheetsError(err) {
+    const msg = String(err?.message || err || '');
+    if (msg.includes('FAMILY_SECRET') || msg.includes('mã bí mật')) {
+      return 'Sai Mã bí mật gia đình — kiểm tra dòng FAMILY_SECRET trong Apps Script có trùng không.';
+    }
+    if (msg.includes('Unexpected token') || msg.includes('JSON')) {
+      return 'Link Apps Script chưa mở quyền "Bất kỳ ai (Anyone)" hoặc chưa đúng link .../exec.';
+    }
+    return `Không kết nối được Google Sheets (${msg || 'Lỗi mạng'}). Kiểm tra link .../exec và mạng Internet.`;
+  }
+
+  async function pullFromSheets(silent = true) {
+    if (!isSheetsConfigured() || sheetsSyncInFlight) return false;
+    sheetsSyncInFlight = true;
+    state.sheetsState = 'syncing';
+    state.sheetsErrorMsg = '';
+    updateSheetsStatusUI();
+
+    try {
+      const sep = state.sheets.scriptUrl.includes('?') ? '&' : '?';
+      const url = `${state.sheets.scriptUrl}${sep}secret=${encodeURIComponent(state.sheets.secret)}&t=${Date.now()}`;
+      const res = await fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Lỗi từ Google Sheets');
+
+      applySheetsSnapshot(data);
+      state.sheetsState = 'online';
+      state.lastSyncAt = Date.now();
+      renderAll();
+      if (!silent) showToast(`Đã đồng bộ ${state.transactions.length} khoản từ Google Sheets!`);
+      return true;
+    } catch (err) {
+      console.error('Google Sheets pull error:', err);
+      state.sheetsState = 'error';
+      state.sheetsErrorMsg = explainSheetsError(err);
+      updateSheetsStatusUI();
+      if (!silent) showToast(state.sheetsErrorMsg);
+      return false;
+    } finally {
+      sheetsSyncInFlight = false;
+    }
+  }
+
+  async function pushActionToSheets(payload, silent = true) {
+    if (!isSheetsConfigured()) return false;
+    state.sheetsState = 'syncing';
+    state.sheetsErrorMsg = '';
+    updateSheetsStatusUI();
+
+    try {
+      const res = await fetch(state.sheets.scriptUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, secret: state.sheets.secret }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Không ghi được lên Google Sheets');
+
+      applySheetsSnapshot(data);
+      state.sheetsState = 'online';
+      state.lastSyncAt = Date.now();
+      renderAll();
+      return true;
+    } catch (err) {
+      console.error('Google Sheets push error:', err);
+      state.sheetsState = 'error';
+      state.sheetsErrorMsg = explainSheetsError(err);
+      updateSheetsStatusUI();
+      if (!silent) showToast(state.sheetsErrorMsg);
+      return false;
+    }
+  }
+
+  function startSheetsPolling() {
+    stopSheetsPolling();
+    if (!isSheetsConfigured()) return;
+    pullFromSheets(true);
+    // Đồng bộ thời gian thực mỗi 5 giây khi tab đang mở
+    sheetsPollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') pullFromSheets(true);
+    }, 5000);
+  }
+
+  function stopSheetsPolling() {
+    if (sheetsPollTimer) clearInterval(sheetsPollTimer);
+    sheetsPollTimer = null;
+  }
+
+  // ---------- Toast ----------
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+  }
+
+  // ---------- Filtering & Aggregation ----------
+  function getAvailableYears() {
+    const set = new Set([new Date().getFullYear()]);
+    state.transactions.forEach((t) => {
+      const { year } = parseDateParts(t.date);
+      if (year > 2000) set.add(year);
+    });
+    return Array.from(set).sort((a, b) => b - a);
+  }
+
+  function getPeriodTransactions() {
+    return state.transactions.filter((t) => {
+      const { year, month } = parseDateParts(t.date);
+      if (year !== state.filterYear) return false;
+      if (state.filterMonth !== 'all' && month !== Number(state.filterMonth)) return false;
+      return true;
+    });
+  }
+
+  function getYearTransactions(year = state.filterYear) {
+    return state.transactions.filter((t) => parseDateParts(t.date).year === year);
+  }
+
+  function getMonthlyAggregation(year = state.filterYear, spenderFilter = 'all') {
+    const months = Array.from({ length: 12 }, (_, i) => ({
+      month: i + 1,
+      label: `T${i + 1}`,
+      fullLabel: `Tháng ${i + 1}/${year}`,
+      income: 0,
+      expense: 0,
+      saving: 0,
+      invest: 0,
+      byCategory: {},
+      bySpender: { 'Sang': 0, 'Phương': 0, 'Chi tiêu chung': 0 },
+      bySpenderCategory: { 'Sang': {}, 'Phương': {}, 'Chi tiêu chung': {} },
+    }));
+
+    state.categories.forEach((cat) => months.forEach((m) => (m.byCategory[cat] = 0)));
+
+    getYearTransactions(year).forEach((t) => {
+      const { month } = parseDateParts(t.date);
+      if (month < 1 || month > 12) return;
+      const bucket = months[month - 1];
+      if (t.group === 'Thu') bucket.income += t.amount;
+      else if (t.group === 'Tiết kiệm') bucket.saving += t.amount;
+      else if (t.group === 'Đầu tư') bucket.invest += t.amount;
+      else {
+        const sp = normalizeSpender(t.spender || t.author, 'Chi tiêu chung');
+        const cat = t.subCategory || 'Khác';
+        bucket.bySpender[sp] = (bucket.bySpender[sp] || 0) + t.amount;
+        bucket.bySpenderCategory[sp][cat] = (bucket.bySpenderCategory[sp][cat] || 0) + t.amount;
+
+        if (spenderFilter === 'all' || sp === spenderFilter) {
+          bucket.expense += t.amount;
+          bucket.byCategory[cat] = (bucket.byCategory[cat] || 0) + t.amount;
+        }
+      }
+    });
+
+    return months;
+  }
+
+  // ---------- Render UI ----------
+  function renderAuthorUI() {
+    document.querySelectorAll('.author-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.author === state.currentAuthor);
+    });
+    $('formAuthorName').textContent = state.currentAuthor;
+    const authorIco = $('formAuthorIco');
+    if (authorIco) {
+      authorIco.innerHTML = state.currentAuthor === 'Phương' ? CHIBI_SVGS.phuong : CHIBI_SVGS.sang;
+    }
+  }
+
+  function renderSpenderButtons() {
+    document.querySelectorAll('.spender-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.spender === state.selectedSpender);
+    });
+  }
+
+  function renderYearOptions() {
+    const select = $('filterYear');
+    const years = getAvailableYears();
+    if (!years.includes(state.filterYear)) state.filterYear = years[0];
+    select.innerHTML = years
+      .map((y) => `<option value="${y}" ${y === state.filterYear ? 'selected' : ''}>${y}</option>`)
+      .join('');
+    $('filterMonth').value = String(state.filterMonth);
+    $('summaryYearLabel').textContent = String(state.filterYear);
+  }
+
+  function renderCategoryChips() {
+    const container = $('categoryChips');
+    if (!state.categories.includes(state.selectedSubCategory)) {
+      state.selectedSubCategory = state.categories[0] || 'Khác';
+    }
+    container.innerHTML = state.categories
+      .map((cat) => {
+        const active = cat === state.selectedSubCategory ? 'active' : '';
+        return `
+          <button type="button" class="cat-chip ${active}" data-cat="${escapeHTML(cat)}">
+            <span class="cat-chip-dot" style="background:${getCategoryColor(cat)}"></span>
+            <span>${escapeHTML(cat)}</span>
+          </button>`;
+      })
+      .join('');
+
+    const subSelect = $('filterSubCat');
+    const prev = subSelect.value;
+    subSelect.innerHTML =
+      `<option value="all">Tất cả đầu mục chi</option>` +
+      state.categories.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+    if (state.categories.includes(prev)) subSelect.value = prev;
+  }
+
+  function updateFormGroupUI() {
+    document.querySelectorAll('.group-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.group === state.selectedGroup);
+    });
+
+    const subWrap = $('subCategoryWrap');
+    const spenderWrap = $('spenderWrap');
+    const submitBtn = $('btnSubmitTx');
+    const submitLabel = $('btnSubmitLabel');
+    const isEditing = Boolean($('editingId').value);
+
+    submitBtn.classList.remove('mode-income', 'mode-expense', 'mode-saving', 'mode-invest');
+
+    if (state.selectedGroup === 'Chi') {
+      subWrap.classList.remove('hidden');
+      spenderWrap.classList.remove('hidden');
+      submitBtn.classList.add('mode-expense');
+      submitLabel.textContent = isEditing ? 'Cập nhật khoản Chi' : 'Lưu khoản Chi';
+    } else if (state.selectedGroup === 'Thu') {
+      subWrap.classList.add('hidden');
+      spenderWrap.classList.add('hidden');
+      submitBtn.classList.add('mode-income');
+      submitLabel.textContent = isEditing ? 'Cập nhật khoản Thu' : 'Lưu khoản Thu';
+    } else if (state.selectedGroup === 'Tiết kiệm') {
+      subWrap.classList.add('hidden');
+      spenderWrap.classList.add('hidden');
+      submitBtn.classList.add('mode-saving');
+      submitLabel.textContent = isEditing ? 'Cập nhật Tiết kiệm' : 'Lưu khoản Tiết kiệm';
+    } else {
+      subWrap.classList.add('hidden');
+      spenderWrap.classList.add('hidden');
+      submitBtn.classList.add('mode-invest');
+      submitLabel.textContent = isEditing ? 'Cập nhật Đầu tư' : 'Lưu khoản Đầu tư';
+    }
+  }
+
+  function renderKPIs() {
+    const list = getPeriodTransactions();
+    let income = 0, expense = 0, saving = 0, invest = 0;
+    let incCount = 0, expCount = 0, savCount = 0, invCount = 0;
+
+    list.forEach((t) => {
+      if (t.group === 'Thu') { income += t.amount; incCount++; }
+      else if (t.group === 'Tiết kiệm') { saving += t.amount; savCount++; }
+      else if (t.group === 'Đầu tư') { invest += t.amount; invCount++; }
+      else { expense += t.amount; expCount++; }
+    });
+
+    const balance = income - expense - saving - invest;
+    const periodLabel = state.filterMonth === 'all' ? `Năm ${state.filterYear}` : `Tháng ${state.filterMonth}/${state.filterYear}`;
+
+    $('kpiIncome').textContent = formatVND(income);
+    $('kpiIncomeMeta').textContent = `${incCount} khoản thu · ${periodLabel}`;
+
+    $('kpiExpense').textContent = formatVND(expense);
+    $('kpiExpenseMeta').textContent = `${expCount} khoản chi${income > 0 ? ` · ${Math.round((expense / income) * 100)}% thu` : ''}`;
+
+    $('kpiSaving').textContent = formatVND(saving);
+    $('kpiSavingMeta').textContent = `${savCount} khoản${income > 0 ? ` · ${Math.round((saving / income) * 100)}% thu` : ''}`;
+
+    $('kpiInvest').textContent = formatVND(invest);
+    $('kpiInvestMeta').textContent = `${invCount} khoản${income > 0 ? ` · ${Math.round((invest / income) * 100)}% thu` : ''}`;
+
+    const balEl = $('kpiBalance');
+    balEl.textContent = formatVND(balance);
+    balEl.classList.toggle('negative', balance < 0);
+    $('kpiBalanceMeta').textContent = balance >= 0 ? 'Thu − Chi − Tiết kiệm − Đầu tư' : 'Đang vượt quá tổng Thu';
+
+    $('historyCountBadge').textContent = String(list.length);
+  }
+
+  function renderSpenderBadge(spender) {
+    if (!spender) return '<span style="color:#94a3b8">—</span>';
+    const info = SPENDER_MAP[spender] || SPENDER_MAP['Chi tiêu chung'];
+    return `<span class="spender-tag ${info.tagClass}">${chibiHTML(info.chibi, 'ico-xs')}<span>${escapeHTML(info.label)}</span></span>`;
+  }
+
+  function renderRecentList() {
+    const container = $('recentList');
+    const periodLabel = state.filterMonth === 'all' ? `năm ${state.filterYear}` : `tháng ${state.filterMonth}/${state.filterYear}`;
+    $('recentSubtitle').textContent = `Các khoản mới nhất trong ${periodLabel}`;
+
+    const list = getPeriodTransactions()
+      .slice()
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.updatedAt || 0) - (a.updatedAt || 0) || b.id.localeCompare(a.id))
+      .slice(0, 9);
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <strong>Chưa có ghi chép nào</strong>
+          Hãy nhập khoản Thu, Chi, Tiết kiệm hoặc Đầu tư đầu tiên ở khung bên trái nhé!
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = list
+      .map((t) => {
+        const meta = GROUP_META[t.group] || GROUP_META.Chi;
+        const subTag = t.group === 'Chi' && t.subCategory ? `<span>·</span><span>${escapeHTML(t.subCategory)}</span>` : '';
+        const spenderTag = t.group === 'Chi' ? renderSpenderBadge(t.spender || 'Chi tiêu chung') : '';
+
+        return `
+          <div class="recent-item">
+            <div class="recent-left">
+              <div class="recent-badge" style="background:${meta.bg}">${chibiHTML(meta.chibi, 'ico-md')}</div>
+              <div class="recent-info">
+                <div class="recent-title" title="${escapeHTML(t.title)}">${escapeHTML(t.title)}</div>
+                <div class="recent-meta">
+                  ${spenderTag}
+                  <span>${formatDateVN(t.date)}</span>
+                  <span>·</span>
+                  <span>${meta.short}</span>
+                  ${subTag}
+                </div>
+              </div>
+            </div>
+            <div class="recent-right">
+              <div class="recent-amount ${meta.amtClass}">${meta.prefix}${formatVND(t.amount)}</div>
+              <div class="recent-actions">
+                <button type="button" class="mini-action" data-edit="${escapeHTML(t.id)}">Sửa</button>
+                <button type="button" class="mini-action del" data-del="${escapeHTML(t.id)}">Xóa</button>
+              </div>
+            </div>
+          </div>`;
+      })
+      .join('');
+  }
+
+  // ---------- Tooltip Helpers ----------
+  function showTooltip(event, html) {
+    const tt = $('chartTooltip');
+    tt.innerHTML = html;
+    tt.classList.remove('hidden');
+    moveTooltip(event);
+  }
+
+  function moveTooltip(event) {
+    const tt = $('chartTooltip');
+    if (tt.classList.contains('hidden')) return;
+    const pad = 14;
+    const rect = tt.getBoundingClientRect();
+    let x = event.clientX + pad;
+    let y = event.clientY + pad;
+    if (x + rect.width > window.innerWidth - 10) x = event.clientX - rect.width - pad;
+    if (y + rect.height > window.innerHeight - 10) y = event.clientY - rect.height - pad;
+    tt.style.left = Math.max(8, x) + 'px';
+    tt.style.top = Math.max(8, y) + 'px';
+  }
+
+  function hideTooltip() {
+    $('chartTooltip').classList.add('hidden');
+  }
+
+  // ---------- CHART A: 4 GROUPS (Thu, Chi, Tiết kiệm, Đầu tư) ----------
+  const SERIES_A = [
+    { key: 'income', label: 'Thu', color: '#0f9d6e', chibi: 'thu' },
+    { key: 'expense', label: 'Chi', color: '#e5484d', chibi: 'chi' },
+    { key: 'saving', label: 'Tiết kiệm', color: '#0284c7', chibi: 'tietkiem' },
+    { key: 'invest', label: 'Đầu tư', color: '#7c3aed', chibi: 'dautu' },
+  ];
+
+  function computeNiceMax(val) {
+    if (val <= 0) return 1000000;
+    const exp = Math.pow(10, Math.floor(Math.log10(val)));
+    const frac = val / exp;
+    let niceFrac = 10;
+    if (frac <= 1.2) niceFrac = 1.25;
+    else if (frac <= 1.5) niceFrac = 1.5;
+    else if (frac <= 2) niceFrac = 2;
+    else if (frac <= 2.5) niceFrac = 2.5;
+    else if (frac <= 3) niceFrac = 3;
+    else if (frac <= 4) niceFrac = 4;
+    else if (frac <= 5) niceFrac = 5;
+    else if (frac <= 6) niceFrac = 6;
+    else if (frac <= 7.5) niceFrac = 7.5;
+    else if (frac <= 8) niceFrac = 8;
+    return niceFrac * exp;
+  }
+
+  function renderChartA() {
+    const monthsAll = getMonthlyAggregation(state.filterYear, 'all');
+    const months = state.chartRangeMode === 'activeOnly'
+      ? monthsAll.filter((m) => m.income > 0 || m.expense > 0 || m.saving > 0 || m.invest > 0)
+      : monthsAll;
+
+    $('chartASubtitle').textContent = `So sánh số tiền Thu – Chi – Tiết kiệm – Đầu tư từng tháng trong năm ${state.filterYear}`;
+
+    $('chartALegend').innerHTML = SERIES_A.map((s) => {
+      const muted = state.hiddenSeriesA.has(s.key) ? 'muted' : '';
+      return `
+        <button type="button" class="legend-item ${muted}" data-series-a="${s.key}" title="Bấm để ẩn/hiện nhóm ${s.label}">
+          ${chibiHTML(s.chibi, 'ico-sm')}
+          <span>${s.label}</span>
+        </button>`;
+    }).join('');
+
+    const container = $('chartAContainer');
+    if (months.length === 0) {
+      container.innerHTML = `<div class="empty-state"><strong>Chưa có dữ liệu trong năm ${state.filterYear}</strong>Hãy thêm giao dịch mới để xem Biểu đồ A.</div>`;
+      return;
+    }
+
+    const activeSeries = SERIES_A.filter((s) => !state.hiddenSeriesA.has(s.key));
+    let maxVal = 0;
+    months.forEach((m) => activeSeries.forEach((s) => { if (m[s.key] > maxVal) maxVal = m[s.key]; }));
+
+    const niceMax = computeNiceMax(maxVal || 1000000);
+    const ticks = 5;
+    const W = 1040, H = 340, padL = 68, padR = 20, padT = 28, padB = 42;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const groupSlotW = plotW / months.length;
+    const innerPad = Math.min(14, groupSlotW * 0.11);
+    const usableW = Math.max(28, groupSlotW - innerPad * 2);
+    const barGap = activeSeries.length > 1 ? 3 : 0;
+    const barW = Math.min(22, Math.max(7, (usableW - barGap * Math.max(0, activeSeries.length - 1)) / Math.max(1, activeSeries.length)));
+    const totalBarsW = barW * activeSeries.length + barGap * Math.max(0, activeSeries.length - 1);
+
+    let gridSvg = '';
+    for (let i = 0; i <= ticks; i++) {
+      const val = (niceMax / ticks) * i;
+      const y = padT + plotH - (plotH * i) / ticks;
+      gridSvg += `
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${i === 0 ? '#cbd5e1' : '#edf1f7'}" stroke-width="1" />
+        <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#64748b" font-weight="500">${formatCompact(val)}</text>`;
+    }
+
+    let barsSvg = '';
+    months.forEach((m, idx) => {
+      const slotX = padL + idx * groupSlotW;
+      const startX = slotX + (groupSlotW - totalBarsW) / 2;
+      const isSelected = state.filterMonth !== 'all' && Number(state.filterMonth) === m.month;
+
+      if (isSelected) {
+        barsSvg += `<rect x="${slotX + 2}" y="${padT - 6}" width="${groupSlotW - 4}" height="${plotH + 10}" rx="8" fill="#eef4ff" opacity="0.78" />`;
+      }
+      barsSvg += `<rect class="chart-a-hover" data-month="${m.month}" x="${slotX + 1}" y="${padT - 8}" width="${groupSlotW - 2}" height="${plotH + 34}" rx="8" fill="transparent" style="cursor:pointer" />`;
+
+      activeSeries.forEach((s, sIdx) => {
+        const val = m[s.key];
+        const barH = val > 0 ? Math.max(3, (val / niceMax) * plotH) : 0;
+        const x = startX + sIdx * (barW + barGap);
+        const y = padT + plotH - barH;
+        if (barH > 0) {
+          barsSvg += `<rect class="bar-interactive chart-a-hover" data-month="${m.month}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3.5" fill="${s.color}" />`;
+          if (barW >= 14 && (months.length <= 6 || barH >= 18)) {
+            barsSvg += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${s.color}" pointer-events="none">${formatCompact(val)}</text>`;
+          }
+        }
+      });
+
+      barsSvg += `<text x="${(slotX + groupSlotW / 2).toFixed(1)}" y="${H - 15}" text-anchor="middle" font-size="12" font-weight="${isSelected ? '800' : '600'}" fill="${isSelected ? '#1f5eff' : '#475569'}" pointer-events="none">${m.label}</text>`;
+    });
+
+    container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ A">${gridSvg}${barsSvg}</svg>`;
+
+    const monthMap = new Map(months.map((m) => [m.month, m]));
+    container.querySelectorAll('.chart-a-hover').forEach((el) => {
+      el.addEventListener('mouseenter', (ev) => {
+        const m = monthMap.get(Number(el.dataset.month));
+        if (!m) return;
+        const net = m.income - m.expense - m.saving - m.invest;
+        showTooltip(ev, `
+          <div class="tt-title">${m.fullLabel}</div>
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#0f9d6e"></span>Thu</span><span class="tt-val">${formatVND(m.income)}</span></div>
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#e5484d"></span>Chi</span><span class="tt-val">${formatVND(m.expense)}</span></div>
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#0284c7"></span>Tiết kiệm</span><span class="tt-val">${formatVND(m.saving)}</span></div>
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#7c3aed"></span>Đầu tư</span><span class="tt-val">${formatVND(m.invest)}</span></div>
+          <div class="tt-row tt-divider"><span class="tt-label">Quỹ còn lại</span><span class="tt-val" style="color:${net >= 0 ? '#6ee7b7' : '#fda4af'}">${formatVND(net)}</span></div>`);
+      });
+      el.addEventListener('mousemove', moveTooltip);
+      el.addEventListener('mouseleave', hideTooltip);
+    });
+  }
+
+  // ---------- CHART B: 100% STACKED BAR (CATEGORIES + WHO SPENT HOW MUCH) ----------
+  function renderSpenderSummaryStrip() {
+    const list = getPeriodTransactions().filter((t) => t.group === 'Chi');
+    const totals = { 'Sang': 0, 'Phương': 0, 'Chi tiêu chung': 0 };
+    const counts = { 'Sang': 0, 'Phương': 0, 'Chi tiêu chung': 0 };
+    let grandTotal = 0;
+
+    list.forEach((t) => {
+      const sp = normalizeSpender(t.spender || t.author, 'Chi tiêu chung');
+      totals[sp] += t.amount;
+      counts[sp] += 1;
+      grandTotal += t.amount;
+    });
+
+    const periodLabel = state.filterMonth === 'all' ? `năm ${state.filterYear}` : `tháng ${state.filterMonth}/${state.filterYear}`;
+
+    $('spenderSummaryGrid').innerHTML = SPENDERS.map((sp) => {
+      const amt = totals[sp.key];
+      const cnt = counts[sp.key];
+      const pct = grandTotal > 0 ? (amt / grandTotal) * 100 : 0;
+      const pctText = pct.toFixed(1).replace('.', ',') + '%';
+      const isActive = state.chartBMode === 'category' && state.chartBSpenderFilter === sp.key;
+      const activeCls = isActive ? sp.activeCardClass : '';
+
+      return `
+        <button type="button" class="spender-stat-card ${activeCls}" data-spender-filter="${escapeHTML(sp.key)}" title="Bấm để lọc biểu đồ chỉ xem khoản chi của ${escapeHTML(sp.label)} (bấm lại để xem tất cả)">
+          <div class="spender-stat-top">
+            <span class="spender-stat-name">
+              ${chibiHTML(sp.chibi, 'ico-lg')}
+              <span>${escapeHTML(sp.label)}</span>
+            </span>
+            <span class="spender-stat-pct" style="color:${sp.color}">${pctText}</span>
+          </div>
+          <div class="spender-stat-val">${formatVND(amt)}</div>
+          <div class="spender-bar-track">
+            <div class="spender-bar-fill" style="width:${Math.min(100, pct).toFixed(1)}%;background:${sp.color}"></div>
+          </div>
+          <div class="spender-stat-sub">${cnt} khoản chi trong ${periodLabel}${isActive ? ' · Đang lọc' : ''}</div>
+        </button>`;
+    }).join('');
+  }
+
+  function renderChartB() {
+    renderSpenderSummaryStrip();
+
+    const isSpenderMode = state.chartBMode === 'spender';
+    const activeSpenderFilter = isSpenderMode ? 'all' : state.chartBSpenderFilter;
+    const monthsAll = getMonthlyAggregation(state.filterYear, activeSpenderFilter);
+    const months = state.chartRangeMode === 'activeOnly'
+      ? monthsAll.filter((m) => m.expense > 0)
+      : monthsAll;
+
+    if (isSpenderMode) {
+      $('chartBSubtitle').textContent = `Biểu đồ cột 100% thể hiện tỷ trọng ai chi bao nhiêu (Sang · Phương · Chi tiêu chung) theo từng tháng năm ${state.filterYear}`;
+    } else {
+      const filterSuffix = activeSpenderFilter === 'all' ? 'tất cả người chi' : `riêng ${activeSpenderFilter}`;
+      $('chartBSubtitle').textContent = `Biểu đồ cột 100% chi tiết từng đầu mục chi theo tháng năm ${state.filterYear} (${filterSuffix} · di chuột để xem ai chi bao nhiêu)`;
+    }
+
+    const catSet = new Set(state.categories);
+    monthsAll.forEach((m) => Object.keys(m.byCategory).forEach((k) => { if (m.byCategory[k] > 0) catSet.add(k); }));
+    const allCats = Array.from(catSet);
+
+    // Legend
+    if (isSpenderMode) {
+      $('chartBLegend').innerHTML = SPENDERS.map((sp) => {
+        const muted = state.highlightedCatB && state.highlightedCatB !== sp.key ? 'muted' : '';
+        return `
+          <button type="button" class="legend-item ${muted}" data-cat-b="${escapeHTML(sp.key)}" title="Bấm để làm nổi bật ${escapeHTML(sp.label)}">
+            ${chibiHTML(sp.chibi, 'ico-sm')}
+            <span>${escapeHTML(sp.label)}</span>
+          </button>`;
+      }).join('');
+    } else {
+      $('chartBLegend').innerHTML = allCats.map((cat) => {
+        const muted = state.highlightedCatB && state.highlightedCatB !== cat ? 'muted' : '';
+        return `
+          <button type="button" class="legend-item ${muted}" data-cat-b="${escapeHTML(cat)}" title="Bấm để làm nổi bật mục này">
+            <span class="legend-swatch" style="background:${getCategoryColor(cat)}"></span>
+            <span>${escapeHTML(cat)}</span>
+          </button>`;
+      }).join('');
+    }
+
+    const container = $('chartBContainer');
+    if (!monthsAll.some((m) => m.expense > 0) || months.length === 0) {
+      const filterMsg = activeSpenderFilter !== 'all' ? ` cho "${escapeHTML(activeSpenderFilter)}"` : '';
+      container.innerHTML = `<div class="empty-state"><strong>Chưa có khoản chi nào trong năm ${state.filterYear}${filterMsg}</strong>Khi bạn ghi nhận các khoản thuộc nhóm Chi, biểu đồ cột % sẽ hiển thị ngay tại đây.</div>`;
+      return;
+    }
+
+    const W = 1040, H = 355, padL = 56, padR = 20, padT = 30, padB = 42;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const slotW = plotW / months.length;
+    const colW = Math.min(56, Math.max(24, slotW * 0.56));
+
+    let gridSvg = '';
+    [0, 25, 50, 75, 100].forEach((pct) => {
+      const y = padT + plotH - (plotH * pct) / 100;
+      gridSvg += `
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${pct === 0 ? '#cbd5e1' : '#edf1f7'}" stroke-width="1" />
+        <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#64748b" font-weight="500">${pct}%</text>`;
+    });
+
+    let barsSvg = '';
+    months.forEach((m, idx) => {
+      const slotX = padL + idx * slotW;
+      const colX = slotX + (slotW - colW) / 2;
+      const isSelected = state.filterMonth !== 'all' && Number(state.filterMonth) === m.month;
+
+      if (isSelected) {
+        barsSvg += `<rect x="${slotX + 3}" y="${padT - 8}" width="${slotW - 6}" height="${plotH + 14}" rx="8" fill="#fff7ed" opacity="0.88" />`;
+      }
+
+      if (m.expense <= 0) {
+        barsSvg += `
+          <rect x="${colX.toFixed(1)}" y="${padT + plotH - 6}" width="${colW.toFixed(1)}" height="6" rx="3" fill="#e8edf5" />
+          <text x="${(slotX + slotW / 2).toFixed(1)}" y="${H - 15}" text-anchor="middle" font-size="12" font-weight="${isSelected ? '800' : '600'}" fill="${isSelected ? '#1f5eff' : '#94a3b8'}">${m.label}</text>`;
+        return;
+      }
+
+      const segments = isSpenderMode
+        ? SPENDERS
+            .map((sp) => ({ key: sp.key, label: sp.label, color: sp.color, amount: m.bySpender[sp.key] || 0 }))
+            .filter((s) => s.amount > 0)
+        : allCats
+            .map((cat) => ({ key: cat, label: cat, color: getCategoryColor(cat), amount: m.byCategory[cat] || 0 }))
+            .filter((s) => s.amount > 0)
+            .sort((a, b) => b.amount - a.amount);
+
+      let currentBottomY = padT + plotH;
+      segments.forEach((seg) => {
+        const pct = (seg.amount / m.expense) * 100;
+        const segH = (pct / 100) * plotH;
+        const y = currentBottomY - segH;
+        const dimmed = state.highlightedCatB && state.highlightedCatB !== seg.key ? 0.22 : 1;
+
+        barsSvg += `<rect class="bar-interactive chart-b-hover" data-month="${m.month}" data-seg="${escapeHTML(seg.key)}" x="${colX.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${Math.max(1, segH).toFixed(1)}" fill="${seg.color}" opacity="${dimmed}" stroke="#ffffff" stroke-width="1" />`;
+        if (segH >= 18) {
+          barsSvg += `<text x="${(colX + colW / 2).toFixed(1)}" y="${(y + segH / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" opacity="${dimmed}" pointer-events="none">${Math.round(pct)}%</text>`;
+        }
+        currentBottomY = y;
+      });
+
+      barsSvg += `
+        <text x="${(colX + colW / 2).toFixed(1)}" y="${padT - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${formatCompact(m.expense)}</text>
+        <text x="${(slotX + slotW / 2).toFixed(1)}" y="${H - 15}" text-anchor="middle" font-size="12" font-weight="${isSelected ? '800' : '600'}" fill="${isSelected ? '#1f5eff' : '#475569'}">${m.label}</text>`;
+    });
+
+    container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ B">${gridSvg}${barsSvg}</svg>`;
+
+    const monthMap = new Map(months.map((m) => [m.month, m]));
+    container.querySelectorAll('.chart-b-hover').forEach((el) => {
+      el.addEventListener('mouseenter', (ev) => {
+        const m = monthMap.get(Number(el.dataset.month));
+        if (!m || m.expense <= 0) return;
+        const hoveredKey = el.dataset.seg;
+
+        if (isSpenderMode) {
+          const spRows = SPENDERS
+            .map((sp) => ({ ...sp, amount: m.bySpender[sp.key] || 0 }))
+            .filter((r) => r.amount > 0)
+            .map((r) => {
+              const pct = ((r.amount / m.expense) * 100).toFixed(1).replace('.', ',');
+              const focus = r.key === hoveredKey ? 'background:rgba(255,255,255,0.13);margin:0 -6px;padding:3px 6px;border-radius:6px;' : '';
+              return `<div class="tt-row" style="${focus}"><span class="tt-label"><span class="tt-dot" style="background:${r.color}"></span>${escapeHTML(r.label)}</span><span class="tt-val">${pct}% · ${formatVND(r.amount)}</span></div>`;
+            })
+            .join('');
+
+          // Show top categories for the hovered spender
+          const spCatMap = m.bySpenderCategory[hoveredKey] || {};
+          const topCats = Object.entries(spCatMap)
+            .filter(([, amt]) => amt > 0)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 4)
+            .map(([cat, amt]) => `<div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:${getCategoryColor(cat)}"></span>${escapeHTML(cat)}</span><span class="tt-val">${formatVND(amt)}</span></div>`)
+            .join('');
+
+          showTooltip(ev, `
+            <div class="tt-title">${m.fullLabel} — Ai chi bao nhiêu</div>
+            ${spRows}
+            ${topCats ? `<div class="tt-section-label">Mục chi chính của ${escapeHTML(hoveredKey)}</div>${topCats}` : ''}
+            <div class="tt-row tt-divider"><span class="tt-label">Tổng chi tháng</span><span class="tt-val">${formatVND(m.expense)}</span></div>`);
+        } else {
+          const catRows = allCats
+            .map((cat) => ({ cat, amount: m.byCategory[cat] || 0 }))
+            .filter((r) => r.amount > 0)
+            .sort((a, b) => b.amount - a.amount)
+            .map((r) => {
+              const pct = ((r.amount / m.expense) * 100).toFixed(1).replace('.', ',');
+              const focus = r.cat === hoveredKey ? 'background:rgba(255,255,255,0.13);margin:0 -6px;padding:3px 6px;border-radius:6px;' : '';
+              return `<div class="tt-row" style="${focus}"><span class="tt-label"><span class="tt-dot" style="background:${getCategoryColor(r.cat)}"></span>${escapeHTML(r.cat)}</span><span class="tt-val">${pct}% · ${formatVND(r.amount)}</span></div>`;
+            })
+            .join('');
+
+          let spenderBlock = '';
+          if (activeSpenderFilter === 'all') {
+            const spTotal = SPENDERS.reduce((acc, s) => acc + (m.bySpender[s.key] || 0), 0);
+            const spLines = SPENDERS
+              .map((s) => ({ ...s, amount: m.bySpender[s.key] || 0 }))
+              .filter((r) => r.amount > 0)
+              .map((r) => {
+                const p = spTotal > 0 ? ((r.amount / spTotal) * 100).toFixed(0) : '0';
+                return `<div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:${r.color}"></span>${escapeHTML(r.label)}</span><span class="tt-val">${p}% · ${formatVND(r.amount)}</span></div>`;
+              })
+              .join('');
+            if (spLines) spenderBlock = `<div class="tt-section-label">Ai chi trong tháng này</div>${spLines}`;
+          }
+
+          showTooltip(ev, `
+            <div class="tt-title">${m.fullLabel} — Chi tiết Chi${activeSpenderFilter !== 'all' ? ` (${escapeHTML(activeSpenderFilter)})` : ''}</div>
+            ${catRows}
+            ${spenderBlock}
+            <div class="tt-row tt-divider"><span class="tt-label">Tổng chi tháng</span><span class="tt-val">${formatVND(m.expense)}</span></div>`);
+        }
+      });
+      el.addEventListener('mousemove', moveTooltip);
+      el.addEventListener('mouseleave', hideTooltip);
+    });
+  }
+
+  // ---------- History Table ----------
+  function renderHistoryTable() {
+    const tbody = $('historyTableBody');
+    const q = $('searchInput').value.trim().toLowerCase();
+    const dayFilter = $('filterDay').value;
+    const groupFilter = $('filterGroup').value;
+    const subFilter = $('filterSubCat').value;
+    const spenderFilter = $('filterSpender').value;
+
+    const list = getPeriodTransactions()
+      .filter((t) => {
+        if (dayFilter && t.date !== dayFilter) return false;
+        if (groupFilter !== 'all' && t.group !== groupFilter) return false;
+        if (subFilter !== 'all' && t.subCategory !== subFilter) return false;
+        if (spenderFilter !== 'all' && (t.group !== 'Chi' || t.spender !== spenderFilter)) return false;
+        if (q) {
+          const hay = `${t.title} ${t.note} ${t.subCategory} ${t.group} ${t.spender} ${t.author}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><strong>Không tìm thấy khoản ghi chép nào</strong>Thử đổi tháng/năm ở thanh trên cùng hoặc bấm "Xóa lọc".</div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list
+      .map((t, idx) => {
+        const meta = GROUP_META[t.group] || GROUP_META.Chi;
+        const subCell = t.group === 'Chi' && t.subCategory
+          ? `<span class="pill pill-subcat"><span class="cat-chip-dot" style="background:${getCategoryColor(t.subCategory)}"></span>${escapeHTML(t.subCategory)}</span>`
+          : `<span style="color:#94a3b8">—</span>`;
+        const spenderCell = t.group === 'Chi' ? renderSpenderBadge(t.spender || 'Chi tiêu chung') : `<span style="color:#94a3b8">—</span>`;
+
+        return `
+          <tr>
+            <td class="col-center" style="color:#64748b">${idx + 1}</td>
+            <td style="white-space:nowrap">${formatDateVN(t.date)}</td>
+            <td style="font-weight:600">${escapeHTML(t.title)}</td>
+            <td><span class="pill ${meta.pillClass}">${chibiHTML(meta.chibi, 'ico-xs')}<span>${meta.short}</span></span></td>
+            <td>${subCell}</td>
+            <td>${spenderCell}</td>
+            <td class="col-right ${meta.amtClass}" style="font-weight:700">${meta.prefix}${formatVND(t.amount)}</td>
+            <td style="color:#64748b">${escapeHTML(t.note) || '—'}</td>
+            <td class="col-center">
+              <div class="table-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-edit="${escapeHTML(t.id)}">Sửa</button>
+                <button type="button" class="btn btn-text btn-sm" data-del="${escapeHTML(t.id)}">Xóa</button>
+              </div>
+            </td>
+          </tr>`;
+      })
+      .join('');
+  }
+
+  // ---------- Monthly Summary Table ----------
+  function renderSummaryTable() {
+    const months = getMonthlyAggregation(state.filterYear, 'all');
+    const cats = state.categories;
+
+    $('summaryTableHead').innerHTML = `
+      <tr>
+        <th>Tháng</th>
+        <th class="col-right">Tổng Thu</th>
+        <th class="col-right">Tiết kiệm</th>
+        <th class="col-right">Đầu tư</th>
+        <th class="col-right">Tổng Chi</th>
+        <th class="col-right" style="color:var(--sang)">Chi: Sang</th>
+        <th class="col-right" style="color:var(--phuong)">Chi: Phương</th>
+        <th class="col-right" style="color:var(--shared)">Chi: Chung</th>
+        ${cats.map((c) => `<th class="col-right">${escapeHTML(c)}</th>`).join('')}
+      </tr>`;
+
+    const totals = { income: 0, saving: 0, invest: 0, expense: 0, spSang: 0, spPhuong: 0, spChung: 0, byCat: {} };
+    cats.forEach((c) => (totals.byCat[c] = 0));
+
+    $('summaryTableBody').innerHTML = months
+      .map((m) => {
+        const spSang = m.bySpender['Sang'] || 0;
+        const spPhuong = m.bySpender['Phương'] || 0;
+        const spChung = m.bySpender['Chi tiêu chung'] || 0;
+
+        totals.income += m.income;
+        totals.saving += m.saving;
+        totals.invest += m.invest;
+        totals.expense += m.expense;
+        totals.spSang += spSang;
+        totals.spPhuong += spPhuong;
+        totals.spChung += spChung;
+
+        const hasData = m.income || m.saving || m.invest || m.expense;
+        const dimStyle = hasData ? '' : 'color:#94a3b8';
+        const catCells = cats.map((c) => {
+          const val = m.byCategory[c] || 0;
+          totals.byCat[c] += val;
+          return `<td class="col-right" style="${val ? '' : 'color:#cbd5e1'}">${val ? val.toLocaleString('vi-VN') : '0'}</td>`;
+        }).join('');
+
+        return `
+          <tr style="${dimStyle}">
+            <td style="font-weight:700">Tháng ${m.month}</td>
+            <td class="col-right ${m.income ? 'amt-income' : ''}" style="font-weight:600">${m.income.toLocaleString('vi-VN')}</td>
+            <td class="col-right ${m.saving ? 'amt-saving' : ''}" style="font-weight:600">${m.saving.toLocaleString('vi-VN')}</td>
+            <td class="col-right ${m.invest ? 'amt-invest' : ''}" style="font-weight:600">${m.invest.toLocaleString('vi-VN')}</td>
+            <td class="col-right ${m.expense ? 'amt-expense' : ''}" style="font-weight:700">${m.expense.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${spSang ? 'color:var(--sang);font-weight:600' : 'color:#cbd5e1'}">${spSang.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${spPhuong ? 'color:var(--phuong);font-weight:600' : 'color:#cbd5e1'}">${spPhuong.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${spChung ? 'color:var(--shared);font-weight:600' : 'color:#cbd5e1'}">${spChung.toLocaleString('vi-VN')}</td>
+            ${catCells}
+          </tr>`;
+      })
+      .join('');
+
+    $('summaryTableFoot').innerHTML = `
+      <tr>
+        <td>Cả năm ${state.filterYear}</td>
+        <td class="col-right amt-income">${totals.income.toLocaleString('vi-VN')}</td>
+        <td class="col-right amt-saving">${totals.saving.toLocaleString('vi-VN')}</td>
+        <td class="col-right amt-invest">${totals.invest.toLocaleString('vi-VN')}</td>
+        <td class="col-right amt-expense">${totals.expense.toLocaleString('vi-VN')}</td>
+        <td class="col-right" style="color:var(--sang)">${totals.spSang.toLocaleString('vi-VN')}</td>
+        <td class="col-right" style="color:var(--phuong)">${totals.spPhuong.toLocaleString('vi-VN')}</td>
+        <td class="col-right" style="color:var(--shared)">${totals.spChung.toLocaleString('vi-VN')}</td>
+        ${cats.map((c) => `<td class="col-right">${(totals.byCat[c] || 0).toLocaleString('vi-VN')}</td>`).join('')}
+      </tr>`;
+  }
+
+  function renderCategoryManager() {
+    $('catManageList').innerHTML = state.categories
+      .map((cat) => {
+        const isDefault = DEFAULT_EXPENSE_CATEGORIES.includes(cat);
+        return `
+          <li class="cat-manage-item">
+            <span class="cat-manage-left">
+              <span class="legend-swatch" style="background:${getCategoryColor(cat)}"></span>
+              <span>${escapeHTML(cat)}</span>
+            </span>
+            ${isDefault ? '<span style="font-size:11.5px;color:#94a3b8">Sheet Data</span>' : `<button type="button" class="mini-action del" data-remove-cat="${escapeHTML(cat)}">Xóa</button>`}
+          </li>`;
+      })
+      .join('');
+  }
+
+  function renderAll() {
+    renderAuthorUI();
+    renderSpenderButtons();
+    renderYearOptions();
+    renderCategoryChips();
+    updateFormGroupUI();
+    renderKPIs();
+    renderRecentList();
+    renderChartA();
+    renderChartB();
+    renderHistoryTable();
+    renderSummaryTable();
+    updateSheetsStatusUI();
+  }
+
+  // ---------- CRUD ----------
+  function resetForm(keepGroup = true) {
+    $('editingId').value = '';
+    $('formHeading').textContent = 'Ghi chép thu chi hàng ngày';
+    $('btnCancelEdit').classList.add('hidden');
+    $('txAmount').value = '';
+    $('txTitle').value = '';
+    $('txNote').value = '';
+    $('txDate').value = getTodayISO(0);
+    if (!keepGroup) state.selectedGroup = 'Chi';
+    updateFormGroupUI();
+  }
+
+  function startEditTransaction(id) {
+    const tx = state.transactions.find((t) => t.id === id);
+    if (!tx) return;
+    switchTab('overview');
+    $('editingId').value = tx.id;
+    $('formHeading').textContent = 'Chỉnh sửa khoản ghi chép';
+    $('btnCancelEdit').classList.remove('hidden');
+
+    state.selectedGroup = tx.group;
+    if (tx.group === 'Chi') {
+      if (tx.subCategory) {
+        if (!state.categories.includes(tx.subCategory)) {
+          state.categories.push(tx.subCategory);
+          saveLocalData();
+        }
+        state.selectedSubCategory = tx.subCategory;
+      }
+      state.selectedSpender = normalizeSpender(tx.spender, 'Chi tiêu chung');
+    }
+
+    $('txAmount').value = formatAmountInput(tx.amount);
+    $('txDate').value = tx.date;
+    $('txTitle').value = tx.title;
+    $('txNote').value = tx.note || '';
+
+    renderCategoryChips();
+    renderSpenderButtons();
+    updateFormGroupUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('txTitle').focus();
+  }
+
+  function deleteTransaction(id) {
+    const tx = state.transactions.find((t) => t.id === id);
+    if (!tx) return;
+    if (!confirm(`Xóa khoản "${tx.title}" (${formatVND(tx.amount)})?`)) return;
+
+    state.transactions = state.transactions.filter((t) => t.id !== id);
+    state.tombstones[id] = Date.now();
+    saveLocalData();
+    if ($('editingId').value === id) resetForm();
+    renderAll();
+    showToast('Đã xóa khoản ghi chép');
+    if (isSheetsConfigured()) pushActionToSheets({ action: 'delete', id }, false);
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${tabName}`));
+  }
+
+  // ---------- Export CSV ----------
+  function exportToCsv() {
+    const headers = ['STT', 'Ngày', 'Khoản thu chi', 'Số tiền', 'Danh mục thu chi', 'Danh mục chi tiêu', 'Người chi', 'Ghi chú'];
+    const sorted = state.transactions.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    const csvEscape = (v) => {
+      const s = String(v ?? '');
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const rows = sorted.map((t, i) => [
+      i + 1,
+      formatDateVN(t.date),
+      t.title,
+      t.amount,
+      t.group,
+      t.group === 'Chi' ? t.subCategory : '',
+      t.group === 'Chi' ? (t.spender || 'Chi tiêu chung') : '',
+      t.note || '',
+    ]);
+    const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map(csvEscape).join(',')).join('\r\n');
+    downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), `Chi_Tieu_Sang_Phuong_${getTodayISO(0)}.csv`);
+    showToast('Đã tải file Excel (CSV) thành công');
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---------- Pure-JS .xlsx Reader ----------
+  async function readZipEntries(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    const bytes = new Uint8Array(arrayBuffer);
+    const entries = {};
+    let eocdOffset = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
+    }
+    if (eocdOffset < 0) throw new Error('File không đúng định dạng .xlsx');
+
+    const cdSize = view.getUint32(eocdOffset + 12, true);
+    const cdOffset = view.getUint32(eocdOffset + 16, true);
+    const decoder = new TextDecoder('utf-8');
+
+    let pos = cdOffset;
+    while (pos < cdOffset + cdSize) {
+      if (view.getUint32(pos, true) !== 0x02014b50) break;
+      const compMethod = view.getUint16(pos + 10, true);
+      const compSize = view.getUint32(pos + 20, true);
+      const nameLen = view.getUint16(pos + 28, true);
+      const extraLen = view.getUint16(pos + 30, true);
+      const commentLen = view.getUint16(pos + 32, true);
+      const localHeaderOffset = view.getUint32(pos + 42, true);
+      const fileName = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+      pos += 46 + nameLen + extraLen + commentLen;
+      if (!fileName.endsWith('.xml') && !fileName.endsWith('.rels')) continue;
+
+      const lNameLen = view.getUint16(localHeaderOffset + 26, true);
+      const lExtraLen = view.getUint16(localHeaderOffset + 28, true);
+      const dataStart = localHeaderOffset + 30 + lNameLen + lExtraLen;
+      const compBytes = bytes.subarray(dataStart, dataStart + compSize);
+
+      if (compMethod === 0) {
+        entries[fileName] = decoder.decode(compBytes);
+      } else if (compMethod === 8) {
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(compBytes);
+        writer.close();
+        entries[fileName] = decoder.decode(await new Response(ds.readable).arrayBuffer());
+      }
+    }
+    return entries;
+  }
+
+  function excelSerialToISO(serial) {
+    const n = Number(serial);
+    if (!Number.isFinite(n) || n < 20000) return getTodayISO(0);
+    const d = new Date(Math.round((n - 25569) * 86400 * 1000));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  }
+
+  function parseSheetRows(xmlText, sharedStrings) {
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    const rows = [];
+    doc.querySelectorAll('sheetData > row').forEach((rowEl) => {
+      const cells = {};
+      rowEl.querySelectorAll('c').forEach((cEl) => {
+        const col = (cEl.getAttribute('r') || '').replace(/\d+/g, '');
+        const vEl = cEl.querySelector('v');
+        if (!vEl) return;
+        const raw = vEl.textContent || '';
+        cells[col] = cEl.getAttribute('t') === 's' ? sharedStrings[Number(raw)] || '' : raw;
+      });
+      if (Object.keys(cells).length > 0) rows.push(cells);
+    });
+    return rows;
+  }
+
+  async function importExcelFile(file) {
+    try {
+      if (file.name.toLowerCase().endsWith('.json')) {
+        const data = JSON.parse(await file.text());
+        const res = mergeRemotePayload(data);
+        saveLocalData();
+        renderAll();
+        showToast(`Đã gộp dữ liệu: +${res.added} mới, ${res.updated} cập nhật`);
+        if (isSheetsConfigured()) pushActionToSheets({ action: 'syncMerge', transactions: state.transactions, categories: state.categories }, true);
+        return;
+      }
+
+      const entries = await readZipEntries(await file.arrayBuffer());
+      const parser = new DOMParser();
+      const sharedStrings = [];
+      if (entries['xl/sharedStrings.xml']) {
+        const ssDoc = parser.parseFromString(entries['xl/sharedStrings.xml'], 'application/xml');
+        ssDoc.querySelectorAll('si').forEach((si) => {
+          sharedStrings.push(Array.from(si.querySelectorAll('t')).map((t) => t.textContent || '').join(''));
+        });
+      }
+
+      const wbDoc = parser.parseFromString(entries['xl/workbook.xml'], 'application/xml');
+      const relsDoc = parser.parseFromString(entries['xl/_rels/workbook.xml.rels'], 'application/xml');
+      const relMap = {};
+      relsDoc.querySelectorAll('Relationship').forEach((r) => {
+        relMap[r.getAttribute('Id')] = 'xl/' + r.getAttribute('Target').replace(/^\//, '');
+      });
+
+      const sheetPaths = {};
+      wbDoc.querySelectorAll('sheet').forEach((s) => {
+        const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+        sheetPaths[(s.getAttribute('name') || '').trim().toLowerCase()] = relMap[rid];
+      });
+
+      if (sheetPaths['data'] && entries[sheetPaths['data']]) {
+        const importedCats = [];
+        parseSheetRows(entries[sheetPaths['data']], sharedStrings).slice(1).forEach((r) => {
+          const val = String(r.B || '').trim();
+          if (val && !importedCats.includes(val)) importedCats.push(val);
+        });
+        if (importedCats.length) state.categories = importedCats;
+      }
+
+      const detailPath = sheetPaths['trang tính1'] || sheetPaths['chi tiết'] || Object.values(sheetPaths)[0];
+      if (!detailPath || !entries[detailPath]) throw new Error('Không tìm thấy sheet nhập liệu');
+
+      const allRows = parseSheetRows(entries[detailPath], sharedStrings);
+      const headerRow = allRows[0] || {};
+      const colGIsSpender = String(headerRow.G || '').toLowerCase().includes('người');
+
+      const importedTx = [];
+      const now = Date.now();
+      allRows.slice(1).forEach((r, idx) => {
+        const title = String(r.C || '').trim();
+        const amount = Number(r.D || 0);
+        if (!title || !amount) return;
+        const group = normalizeGroup(r.E);
+        const subCat = group === 'Chi' ? String(r.F || 'Khác').trim() : '';
+        if (subCat && !state.categories.includes(subCat)) state.categories.push(subCat);
+        const dateISO = /^\d{4}-\d{2}-\d{2}$/.test(String(r.B || '')) ? String(r.B) : excelSerialToISO(r.B);
+        const spender = group === 'Chi'
+          ? normalizeSpender(colGIsSpender ? r.G : state.currentAuthor, 'Chi tiêu chung')
+          : '';
+        const note = String(colGIsSpender ? (r.H || '') : (r.G || '')).trim();
+        importedTx.push({
+          id: `imp-${now}-${idx}`,
+          date: dateISO,
+          title,
+          amount,
+          group,
+          subCategory: subCat,
+          spender,
+          note,
+          author: state.currentAuthor,
+          updatedAt: now,
+        });
+      });
+
+      if (!importedTx.length) {
+        showToast('Không tìm thấy dòng giao dịch hợp lệ trong file Excel');
+        return;
+      }
+
+      state.transactions = importedTx;
+      state.tombstones = {};
+      saveLocalData();
+      state.filterYear = getAvailableYears()[0];
+      state.filterMonth = 'all';
+      renderAll();
+      showToast(`Đã nhập ${importedTx.length} giao dịch và ${state.categories.length} đầu mục từ Excel!`);
+      if (isSheetsConfigured()) pushActionToSheets({ action: 'syncMerge', transactions: state.transactions, categories: state.categories }, true);
+    } catch (err) {
+      console.error(err);
+      showToast('Không thể đọc file: ' + (err.message || 'Lỗi định dạng'));
+    }
+  }
+
+  // ---------- Modals ----------
+  function openModal(id) { $(id).classList.remove('hidden'); }
+  function closeModal(id) { $(id).classList.add('hidden'); }
+
+  // ---------- Events ----------
+  function bindEvents() {
+    // Author switcher (device profile)
+    document.querySelectorAll('.author-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.currentAuthor = btn.dataset.author;
+        state.selectedSpender = btn.dataset.author;
+        localStorage.setItem(STORAGE_AUTHOR_KEY, state.currentAuthor);
+        renderAuthorUI();
+        renderSpenderButtons();
+        showToast(`Đang dùng máy của: ${state.currentAuthor}`);
+      });
+    });
+
+    // Main tabs
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    $('btnViewAllHistory').addEventListener('click', () => switchTab('history'));
+
+    // Period filters
+    $('filterYear').addEventListener('change', (e) => { state.filterYear = Number(e.target.value); renderAll(); });
+    $('filterMonth').addEventListener('change', (e) => { state.filterMonth = e.target.value; renderAll(); });
+
+    // Form group, sub-cat & spender
+    document.querySelectorAll('.group-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { state.selectedGroup = btn.dataset.group; updateFormGroupUI(); });
+    });
+
+    $('categoryChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.cat-chip');
+      if (!chip) return;
+      state.selectedSubCategory = chip.dataset.cat;
+      renderCategoryChips();
+    });
+
+    document.querySelectorAll('.spender-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedSpender = btn.dataset.spender;
+        renderSpenderButtons();
+      });
+    });
+
+    $('txAmount').addEventListener('input', (e) => {
+      const num = parseAmountInput(e.target.value);
+      e.target.value = num ? formatAmountInput(num) : '';
+    });
+
+    document.querySelectorAll('.chip-amt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('txAmount').value = formatAmountInput(parseAmountInput($('txAmount').value) + Number(btn.dataset.add));
+        $('txAmount').focus();
+      });
+    });
+
+    document.querySelectorAll('.chip-date').forEach((btn) => {
+      btn.addEventListener('click', () => { $('txDate').value = getTodayISO(Number(btn.dataset.offset)); });
+    });
+
+    $('txForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseAmountInput($('txAmount').value);
+      const date = $('txDate').value;
+      const title = $('txTitle').value.trim();
+      const note = $('txNote').value.trim();
+
+      if (amount <= 0) { showToast('Vui lòng nhập số tiền lớn hơn 0'); $('txAmount').focus(); return; }
+      if (!date) { showToast('Vui lòng chọn ngày giao dịch'); $('txDate').focus(); return; }
+      if (!title) { showToast('Vui lòng nhập tên khoản thu chi'); $('txTitle').focus(); return; }
+
+      const editingId = $('editingId').value;
+      const existing = editingId ? state.transactions.find((t) => t.id === editingId) : null;
+      const payload = {
+        id: editingId || `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        date,
+        title,
+        amount,
+        group: state.selectedGroup,
+        subCategory: state.selectedGroup === 'Chi' ? state.selectedSubCategory : '',
+        spender: state.selectedGroup === 'Chi' ? state.selectedSpender : '',
+        note,
+        author: existing ? existing.author : state.currentAuthor,
+        updatedAt: Date.now(),
+      };
+
+      if (editingId) {
+        const idx = state.transactions.findIndex((t) => t.id === editingId);
+        if (idx >= 0) state.transactions[idx] = payload;
+        showToast('Đã cập nhật khoản ghi chép');
+      } else {
+        state.transactions.push(payload);
+        const spInfo = payload.group === 'Chi' ? ` (${payload.spender})` : '';
+        showToast(`Đã lưu khoản ${GROUP_META[payload.group].short}${spInfo}: ${formatVND(payload.amount)}`);
+      }
+
+      const { year } = parseDateParts(date);
+      if (year && year !== state.filterYear) state.filterYear = year;
+
+      saveLocalData();
+      resetForm(true);
+      renderAll();
+      if (isSheetsConfigured()) pushActionToSheets({ action: 'upsert', tx: payload }, false);
+    });
+
+    $('btnResetForm').addEventListener('click', () => resetForm(true));
+    $('btnCancelEdit').addEventListener('click', () => resetForm(true));
+
+    document.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit]');
+      if (editBtn) { startEditTransaction(editBtn.dataset.edit); return; }
+      const delBtn = e.target.closest('[data-del]');
+      if (delBtn) deleteTransaction(delBtn.dataset.del);
+    });
+
+    // Chart A & B controls
+    document.querySelectorAll('[data-chart-range]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.chartRangeMode = btn.dataset.chartRange;
+        document.querySelectorAll('[data-chart-range]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderChartA();
+        renderChartB();
+      });
+    });
+
+    document.querySelectorAll('[data-chart-b-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.chartBMode = btn.dataset.chartBMode;
+        state.highlightedCatB = null;
+        document.querySelectorAll('[data-chart-b-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderChartB();
+      });
+    });
+
+    $('spenderSummaryGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-spender-filter]');
+      if (!card) return;
+      const key = card.dataset.spenderFilter;
+      if (state.chartBMode === 'spender') {
+        state.highlightedCatB = state.highlightedCatB === key ? null : key;
+      } else {
+        state.chartBSpenderFilter = state.chartBSpenderFilter === key ? 'all' : key;
+      }
+      renderChartB();
+    });
+
+    $('chartALegend').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-series-a]');
+      if (!item) return;
+      const key = item.dataset.seriesA;
+      if (state.hiddenSeriesA.has(key)) state.hiddenSeriesA.delete(key);
+      else if (state.hiddenSeriesA.size < SERIES_A.length - 1) state.hiddenSeriesA.add(key);
+      renderChartA();
+    });
+
+    $('chartBLegend').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-cat-b]');
+      if (!item) return;
+      state.highlightedCatB = state.highlightedCatB === item.dataset.catB ? null : item.dataset.catB;
+      renderChartB();
+    });
+
+    // History filters
+    ['searchInput', 'filterDay', 'filterGroup', 'filterSubCat', 'filterSpender'].forEach((id) => {
+      $(id).addEventListener('input', renderHistoryTable);
+      $(id).addEventListener('change', renderHistoryTable);
+    });
+
+    $('btnClearFilters').addEventListener('click', () => {
+      $('searchInput').value = '';
+      $('filterDay').value = '';
+      $('filterGroup').value = 'all';
+      $('filterSubCat').value = 'all';
+      $('filterSpender').value = 'all';
+      renderHistoryTable();
+    });
+
+    // Import / Export
+    $('btnImportExcel').addEventListener('click', () => $('excelFileInput').click());
+    $('excelFileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) importExcelFile(f);
+      e.target.value = '';
+    });
+    $('btnExportCsv').addEventListener('click', exportToCsv);
+
+    // Sync Modal
+    $('btnOpenSync').addEventListener('click', () => {
+      $('gsScriptUrl').value = state.sheets.scriptUrl || '';
+      $('gsSecretKey').value = state.sheets.secret || 'sangphuong2026';
+      updateSheetsStatusUI();
+      openModal('syncModal');
+    });
+
+    document.querySelectorAll('[data-sync-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.syncTab;
+        document.querySelectorAll('[data-sync-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        $('syncPaneSheets').classList.toggle('hidden', mode !== 'sheets');
+        $('syncPaneZalo').classList.toggle('hidden', mode !== 'zalo');
+      });
+    });
+
+    $('btnCopySyncCode').addEventListener('click', async () => {
+      const code = 'CTSP1:' + encodeUTF8Base64(buildSyncPayload());
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('Đã copy mã đồng bộ! Hãy dán gửi qua Zalo cho vợ/chồng.');
+      } catch {
+        $('pasteSyncCode').value = code;
+        $('pasteSyncCode').select();
+        showToast('Đã hiện mã trong ô bên dưới — hãy bấm Ctrl+C để copy');
+      }
+    });
+
+    $('btnDownloadSyncFile').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: 'application/json' });
+      downloadBlob(blob, `DongBo_ChiTieu_SangPhuong_${getTodayISO(0)}.json`);
+      showToast('Đã tải file đồng bộ (.json)');
+    });
+
+    $('btnMergeCode').addEventListener('click', () => {
+      const raw = $('pasteSyncCode').value.trim();
+      if (!raw) { showToast('Hãy dán mã đồng bộ nhận từ Zalo vào ô trước'); return; }
+      try {
+        const b64 = raw.startsWith('CTSP1:') ? raw.slice(6) : raw;
+        const payload = raw.startsWith('{') ? JSON.parse(raw) : decodeUTF8Base64(b64);
+        const res = mergeRemotePayload(payload);
+        saveLocalData();
+        renderAll();
+        $('pasteSyncCode').value = '';
+        showToast(`Gộp thành công! +${res.added} mới, ${res.updated} cập nhật, ${res.removed} đã xóa.`);
+        if (isSheetsConfigured()) pushActionToSheets({ action: 'syncMerge', transactions: state.transactions, categories: state.categories }, true);
+      } catch (err) {
+        console.error(err);
+        showToast('Mã đồng bộ không hợp lệ — hãy copy đủ toàn bộ đoạn mã nhé');
+      }
+    });
+
+    $('btnPickMergeFile').addEventListener('click', () => $('mergeFileInput').click());
+    $('mergeFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const payload = JSON.parse(await file.text());
+        const res = mergeRemotePayload(payload);
+        saveLocalData();
+        renderAll();
+        showToast(`Gộp file thành công! +${res.added} mới, ${res.updated} cập nhật.`);
+        if (isSheetsConfigured()) pushActionToSheets({ action: 'syncMerge', transactions: state.transactions, categories: state.categories }, true);
+      } catch {
+        showToast('File .json không hợp lệ');
+      }
+      e.target.value = '';
+    });
+
+    // Google Sheets sync actions
+    $('btnConnectSheets').addEventListener('click', async () => {
+      const scriptUrl = $('gsScriptUrl').value.trim();
+      const secret = $('gsSecretKey').value.trim();
+      if (scriptUrl.includes('docs.google.com/spreadsheets')) {
+        showToast('Đây là link Google Sheet! Bạn cần dán URL Apps Script (https://script.google.com/macros/s/.../exec).');
+        return;
+      }
+      if (!scriptUrl.startsWith('https://script.google.com/')) {
+        showToast('URL Apps Script phải bắt đầu bằng https://script.google.com/macros/s/...');
+        return;
+      }
+      if (!secret) { showToast('Vui lòng nhập Mã bí mật gia đình'); return; }
+
+      const hadLocal = state.transactions.slice();
+      const hadCats = state.categories.slice();
+      state.sheets = { scriptUrl, secret };
+      localStorage.setItem(STORAGE_GSHEETS_KEY, JSON.stringify(state.sheets));
+
+      const ok = await pullFromSheets(false);
+      if (ok) {
+        if (hadLocal.length > 0 && state.transactions.length === 0) {
+          await pushActionToSheets({ action: 'syncMerge', transactions: hadLocal, categories: hadCats }, true);
+        }
+        startSheetsPolling();
+      }
+    });
+
+    $('btnSyncNow').addEventListener('click', () => pullFromSheets(false));
+
+    $('btnPushLocalToSheets').addEventListener('click', async () => {
+      const ok = await pushActionToSheets({ action: 'syncMerge', transactions: state.transactions, categories: state.categories }, false);
+      if (ok) showToast('Đã đẩy toàn bộ dữ liệu trên máy lên Google Sheets!');
+    });
+
+    $('btnCopyInviteLink').addEventListener('click', async () => {
+      const base = location.origin && location.origin !== 'null'
+        ? `${location.origin}${location.pathname}`
+        : '';
+      if (!base) {
+        showToast('Hãy mở ứng dụng từ link GitHub Pages để tạo link mời tự động, hoặc dùng nút "Copy mã kết nối"!');
+        return;
+      }
+      const inviteUrl = `${base}#gsync=${encodeUTF8Base64(state.sheets)}`;
+      try {
+        await navigator.clipboard.writeText(inviteUrl);
+        showToast('Đã copy link mở sẵn! Gửi link này qua Zalo cho vợ/chồng mở 1 chạm là tự đồng bộ.');
+      } catch {
+        prompt('Copy link này gửi qua Zalo cho vợ/chồng:', inviteUrl);
+      }
+    });
+
+    $('btnCopySheetsSetup').addEventListener('click', async () => {
+      const token = 'CTSPGS:' + encodeUTF8Base64(state.sheets);
+      try {
+        await navigator.clipboard.writeText(token);
+        showToast('Đã copy mã kết nối Google Sheets! Gửi qua Zalo cho vợ/chồng dán vào là xong.');
+      } catch {
+        prompt('Copy mã kết nối này gửi cho vợ/chồng:', token);
+      }
+    });
+
+    $('btnApplySheetsToken').addEventListener('click', async () => {
+      const raw = $('quickSheetsTokenInput').value.trim();
+      if (!raw) return;
+      try {
+        const b64 = raw.startsWith('CTSPGS:') ? raw.slice(7) : raw;
+        const cfg = decodeUTF8Base64(b64);
+        if (!cfg.scriptUrl || !cfg.secret) throw new Error('Thiếu thông tin');
+        state.sheets = { scriptUrl: String(cfg.scriptUrl).trim(), secret: String(cfg.secret).trim() };
+        localStorage.setItem(STORAGE_GSHEETS_KEY, JSON.stringify(state.sheets));
+        $('gsScriptUrl').value = state.sheets.scriptUrl;
+        $('gsSecretKey').value = state.sheets.secret;
+        $('quickSheetsTokenInput').value = '';
+        const ok = await pullFromSheets(false);
+        if (ok) startSheetsPolling();
+      } catch {
+        showToast('Mã kết nối không hợp lệ (phải bắt đầu bằng CTSPGS:)');
+      }
+    });
+
+    $('btnDisconnectSheets').addEventListener('click', () => {
+      stopSheetsPolling();
+      state.sheets = { scriptUrl: '', secret: '' };
+      state.sheetsName = '';
+      state.sheetsState = 'offline';
+      state.sheetsErrorMsg = '';
+      localStorage.removeItem(STORAGE_GSHEETS_KEY);
+      updateSheetsStatusUI();
+      showToast('Đã ngắt kết nối Google Sheets (dữ liệu trên máy vẫn được giữ nguyên)');
+    });
+
+    // Refresh immediately when returning to tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && isSheetsConfigured()) {
+        pullFromSheets(true);
+      }
+    });
+
+    // Modals & Categories
+    $('btnManageCats').addEventListener('click', () => {
+      renderCategoryManager();
+      openModal('catModal');
+      $('newCatInput').focus();
+    });
+    $('btnHelp').addEventListener('click', () => openModal('helpModal'));
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.add('hidden'); });
+    });
+
+    $('btnAddCat').addEventListener('click', () => {
+      const name = $('newCatInput').value.trim();
+      if (!name) return;
+      if (state.categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
+        showToast('Đầu mục này đã tồn tại');
+        return;
+      }
+      state.categories.push(name);
+      state.selectedSubCategory = name;
+      saveLocalData();
+      $('newCatInput').value = '';
+      renderCategoryManager();
+      renderAll();
+      showToast(`Đã thêm đầu mục "${name}"`);
+      if (isSheetsConfigured()) pushActionToSheets({ action: 'addCategory', category: name }, true);
+    });
+
+    $('newCatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); $('btnAddCat').click(); }
+    });
+
+    $('catManageList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-cat]');
+      if (!btn) return;
+      const catName = btn.dataset.removeCat;
+      state.categories = state.categories.filter((c) => c !== catName);
+      saveLocalData();
+      renderCategoryManager();
+      renderAll();
+      showToast(`Đã xóa đầu mục "${catName}"`);
+      if (isSheetsConfigured()) pushActionToSheets({ action: 'removeCategory', category: catName }, true);
+    });
+
+    $('btnClearLocalData').addEventListener('click', () => {
+      if (!confirm('Xóa dữ liệu tạm trên trình duyệt máy này? (Dữ liệu trên Google Sheets vẫn còn nguyên)')) return;
+      state.categories = [...DEFAULT_EXPENSE_CATEGORIES];
+      state.transactions = [];
+      state.tombstones = {};
+      saveLocalData();
+      state.filterYear = new Date().getFullYear();
+      state.filterMonth = 'all';
+      closeModal('helpModal');
+      renderAll();
+      showToast('Đã làm sạch bộ nhớ tạm trên máy này');
+      if (isSheetsConfigured()) pullFromSheets(true);
+    });
+  }
+
+  // ---------- Init ----------
+  function init() {
+    hydrateStaticChibiIcons();
+    loadState();
+    $('txDate').value = getTodayISO(0);
+    bindEvents();
+    renderAll();
+    if (isSheetsConfigured()) startSheetsPolling();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+  </script>
+</body>
+</html>
