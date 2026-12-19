@@ -48,6 +48,14 @@
   --balance: #0f172a;
   --balance-bg: #f1f5f9;
 
+  /* Debt / Warning */
+  --debt: #d97706;
+  --debt-bg: #fffbeb;
+  --debt-border: #fcd34d;
+  --danger-bg: #fef2f2;
+  --danger-border: #fca5a5;
+  --danger-text: #991b1b;
+
   /* Spenders */
   --sang: #0284c7;
   --sang-bg: #e0f2fe;
@@ -597,7 +605,69 @@ a:hover {
 .kpi-expense .kpi-value { color: var(--expense); }
 .kpi-saving .kpi-value { color: var(--saving); }
 .kpi-invest .kpi-value { color: var(--invest); }
+.kpi-saving .kpi-value.negative,
+.kpi-invest .kpi-value.negative,
 .kpi-balance .kpi-value.negative { color: var(--expense); }
+
+/* ---------- Monthly Debt Alert Banner (> 20M) ---------- */
+.debt-alert-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+  border: 1.5px solid #f87171;
+  color: #7f1d1d;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.1);
+  flex-wrap: wrap;
+}
+
+.debt-alert-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.debt-alert-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.debt-alert-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #991b1b;
+  margin: 0 0 2px;
+}
+
+.debt-alert-desc {
+  font-size: 12.5px;
+  color: #7f1d1d;
+  margin: 0;
+}
+
+.debt-alert-btn {
+  background: #dc2626;
+  color: #fff;
+  border-color: #b91c1c;
+}
+
+.debt-alert-btn:hover {
+  background: #b91c1c;
+  color: #fff;
+}
 
 .kpi-meta {
   margin-top: 4px;
@@ -799,6 +869,101 @@ a:hover {
   border-color: var(--shared);
   color: var(--shared);
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+/* Funding Source & Income Source Switchers */
+.source-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.income-source-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.source-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8.5px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.source-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+  transform: translateY(-1px);
+}
+
+.source-btn.active[data-source="Quỹ chung"] {
+  background: #f1f5f9;
+  border-color: #334155;
+  color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+}
+
+.source-btn.active[data-source="Tiết kiệm"] {
+  background: var(--saving-bg);
+  border-color: var(--saving);
+  color: var(--saving);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.source-btn.active[data-source="Đầu tư"] {
+  background: var(--invest-bg);
+  border-color: var(--invest);
+  color: var(--invest);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.source-btn.active[data-income-source="Thu nhập"] {
+  background: var(--income-bg);
+  border-color: var(--income);
+  color: var(--income);
+  box-shadow: 0 0 0 3px rgba(15, 157, 110, 0.12);
+}
+
+.source-btn.active[data-income-source="Vay Nợ"] {
+  background: var(--debt-bg);
+  border-color: var(--debt);
+  color: #b45309;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+}
+
+.source-hint-bar {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.debt-inline-status {
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--debt-bg);
+  border: 1px solid var(--debt-border);
+  color: #92400e;
+}
+
+.debt-inline-status.over-limit {
+  background: var(--danger-bg);
+  border-color: #f87171;
+  color: var(--danger-text);
+  font-weight: 700;
 }
 
 .category-chips {
@@ -1416,6 +1581,11 @@ select.input-sm:focus {
 .pill-saving { background: var(--saving-bg); color: var(--saving); }
 .pill-invest { background: var(--invest-bg); color: var(--invest); }
 .pill-subcat { background: #f1f5f9; color: var(--text-secondary); font-weight: 600; padding-left: 9px; }
+.pill-debt { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.pill-source-common { background: #f1f5f9; color: #334155; padding-left: 8px; }
+.pill-source-saving { background: var(--saving-bg); color: var(--saving); border: 1px solid var(--saving-border); padding-left: 8px; }
+.pill-source-invest { background: var(--invest-bg); color: var(--invest); border: 1px solid var(--invest-border); padding-left: 8px; }
+.pill-source-income { background: var(--income-bg); color: var(--income); padding-left: 8px; }
 
 .table-actions { display: inline-flex; gap: 6px; }
 
@@ -1705,7 +1875,8 @@ select.input-sm:focus {
   .kpi-balance { grid-column: 1 / -1; }
   .form-row-2 { grid-template-columns: 1fr; }
   .group-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spender-switcher { grid-template-columns: 1fr; }
+  .spender-switcher,
+  .source-switcher { grid-template-columns: 1fr; }
   .spender-summary-grid { grid-template-columns: 1fr; }
   .card { padding: 16px; }
   .kpi-value { font-size: 18px; }
@@ -1816,6 +1987,18 @@ select.input-sm:focus {
     </header>
 
     <main class="main-content">
+      <!-- MONTHLY DEBT WARNING BANNER (> 20 MILLION / MONTH) -->
+      <div class="debt-alert-banner hidden" id="debtAlertBanner" role="alert">
+        <div class="debt-alert-left">
+          <div class="debt-alert-ico" aria-hidden="true">⚠️</div>
+          <div>
+            <p class="debt-alert-title" id="debtAlertTitle">Cảnh báo: Số tiền Vay Nợ vượt quá 20.000.000 đ/tháng!</p>
+            <p class="debt-alert-desc" id="debtAlertDesc"></p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm debt-alert-btn" id="btnViewDebtHistory">Xem các khoản Vay Nợ →</button>
+      </div>
+
       <!-- 5 KPI SUMMARY CARDS -->
       <section class="kpi-grid" aria-label="Tổng quan 4 nhóm tài chính">
         <article class="kpi-card kpi-income">
@@ -1856,11 +2039,11 @@ select.input-sm:focus {
 
         <article class="kpi-card kpi-balance">
           <div class="kpi-head">
-            <span class="kpi-label">Quỹ đang có</span>
+            <span class="kpi-label">Quỹ chung</span>
             <span class="kpi-icon" aria-hidden="true"><span class="chibi-ico ico-md" data-chibi="quy"></span></span>
           </div>
           <div class="kpi-value" id="kpiBalance">0 đ</div>
-          <div class="kpi-meta" id="kpiBalanceMeta">Thu − Chi − Tiết kiệm − Đầu tư</div>
+          <div class="kpi-meta" id="kpiBalanceMeta">Thu − Tiết kiệm − Đầu tư − Chi quỹ chung</div>
         </article>
       </section>
 
@@ -1903,6 +2086,22 @@ select.input-sm:focus {
                 </div>
               </div>
 
+              <!-- INCOME SOURCE (VISIBLE WHEN GROUP == THU) -->
+              <div class="form-group hidden" id="incomeSourceWrap">
+                <label class="form-label">2. Nguồn Thu <span class="label-hint">(cảnh báo nếu Vay Nợ vượt 20 triệu/tháng)</span></label>
+                <div class="income-source-switcher" role="radiogroup" aria-label="Nguồn Thu">
+                  <button type="button" class="source-btn active" data-income-source="Thu nhập">
+                    <span class="chibi-ico ico-sm" data-chibi="thu"></span>
+                    <span>Thu nhập</span>
+                  </button>
+                  <button type="button" class="source-btn" data-income-source="Vay Nợ">
+                    <span class="chibi-ico ico-sm" data-chibi="vayno"></span>
+                    <span>Vay Nợ</span>
+                  </button>
+                </div>
+                <div class="debt-inline-status hidden" id="debtInlineStatus"></div>
+              </div>
+
               <!-- SUB-CATEGORIES (VISIBLE WHEN GROUP == CHI) -->
               <div class="form-group" id="subCategoryWrap">
                 <div class="form-label-row">
@@ -1929,6 +2128,26 @@ select.input-sm:focus {
                     <span>Chi tiêu chung</span>
                   </button>
                 </div>
+              </div>
+
+              <!-- FUNDING SOURCE (VISIBLE WHEN GROUP == CHI) -->
+              <div class="form-group" id="fundingSourceWrap">
+                <label class="form-label">4. Nguồn chi tiêu <span class="label-hint">(tự động trừ vào nguồn tương ứng)</span></label>
+                <div class="source-switcher" role="radiogroup" aria-label="Nguồn chi tiêu">
+                  <button type="button" class="source-btn active" data-source="Quỹ chung">
+                    <span class="chibi-ico ico-sm" data-chibi="quy"></span>
+                    <span>Quỹ chung</span>
+                  </button>
+                  <button type="button" class="source-btn" data-source="Tiết kiệm">
+                    <span class="chibi-ico ico-sm" data-chibi="tietkiem"></span>
+                    <span>Tiết kiệm</span>
+                  </button>
+                  <button type="button" class="source-btn" data-source="Đầu tư">
+                    <span class="chibi-ico ico-sm" data-chibi="dautu"></span>
+                    <span>Đầu tư</span>
+                  </button>
+                </div>
+                <div class="source-hint-bar" id="fundingSourceHint">Khoản chi này sẽ tự động trừ vào <strong>Quỹ chung</strong></div>
               </div>
 
               <!-- AMOUNT + DATE -->
@@ -2073,6 +2292,14 @@ select.input-sm:focus {
                 <option value="Phương">Phương</option>
                 <option value="Chi tiêu chung">Chi tiêu chung</option>
               </select>
+              <select id="filterSource" class="input-sm">
+                <option value="all">Tất cả nguồn tiền</option>
+                <option value="Quỹ chung">Chi từ Quỹ chung</option>
+                <option value="Tiết kiệm">Chi từ Tiết kiệm</option>
+                <option value="Đầu tư">Chi từ Đầu tư</option>
+                <option value="Thu nhập">Thu: Thu nhập</option>
+                <option value="Vay Nợ">Thu: Vay Nợ</option>
+              </select>
               <button type="button" class="btn btn-secondary btn-sm" id="btnClearFilters">Xóa lọc</button>
             </div>
           </div>
@@ -2087,6 +2314,7 @@ select.input-sm:focus {
                   <th>Nhóm</th>
                   <th>Đầu mục chi</th>
                   <th>Người chi tiêu</th>
+                  <th>Nguồn tiền</th>
                   <th class="col-right">Số tiền</th>
                   <th>Ghi chú</th>
                   <th class="col-center">Thao tác</th>
@@ -2332,6 +2560,7 @@ select.input-sm:focus {
     sang: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/><path d="M8.5 31C9.5 25.8 13 23.8 18 23.8C23 23.8 26.5 25.8 27.5 31" fill="#0284c7"/><path d="M15.2 24L18 27.2L20.8 24" fill="#ffffff"/><rect x="15.8" y="21.5" width="4.4" height="3.2" rx="1.5" fill="#fed7aa"/><circle cx="9.6" cy="17.2" r="2.1" fill="#fed7aa"/><circle cx="26.4" cy="17.2" r="2.1" fill="#fed7aa"/><circle cx="18" cy="16.5" r="8.2" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/><path d="M9.6 15.8C9.4 10.2 13.2 7 18 7C23 7 26.6 10.2 26.4 15.8C25.2 13.3 23.3 12 20.8 12.2C19.5 11.2 16.8 11.2 15.2 12.6C13.2 12.3 11 13.6 9.6 15.8Z" fill="#1e293b"/><circle cx="14.8" cy="16.6" r="1.35" fill="#1e293b"/><circle cx="21.2" cy="16.6" r="1.35" fill="#1e293b"/><circle cx="15.2" cy="16.1" r="0.45" fill="#ffffff"/><circle cx="21.6" cy="16.1" r="0.45" fill="#ffffff"/><ellipse cx="12.6" cy="18.6" rx="1.6" ry="0.95" fill="#fda4af" opacity="0.8"/><ellipse cx="23.4" cy="18.6" rx="1.6" ry="0.95" fill="#fda4af" opacity="0.8"/><path d="M15.8 19.6C16.7 21 19.3 21 20.2 19.6" stroke="#9a3412" stroke-width="1.35" stroke-linecap="round"/></svg>`,
     phuong: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16.5" fill="#fce7f3" stroke="#f472b6" stroke-width="1.8"/><path d="M8.5 17C8.5 10.5 12.5 7 18 7C23.5 7 27.5 10.5 27.5 17V24.5C27.5 26.2 25.8 27 24.2 26.5H11.8C10.2 27 8.5 26.2 8.5 24.5V17Z" fill="#4a2511"/><path d="M9 31.2C10 26 13.2 24 18 24C22.8 24 26 26 27 31.2" fill="#ec4899"/><path d="M15 24.2C16 26.2 20 26.2 21 24.2" fill="#fbcfe8"/><rect x="16" y="21.5" width="4" height="3.2" rx="1.5" fill="#fed7aa"/><circle cx="18" cy="16.8" r="7.8" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/><path d="M10.2 16C10.4 10.8 13.8 8.2 18 8.2C22.2 8.2 25.6 10.8 25.8 16C24.2 13.4 22.3 12.5 20.5 13C19.2 11.8 16.8 11.8 15.5 13C13.7 12.5 11.8 13.4 10.2 16Z" fill="#4a2511"/><circle cx="24.2" cy="11.2" r="2.2" fill="#f43f5e"/><circle cx="26.5" cy="12.2" r="1.7" fill="#fb7185"/><circle cx="25.2" cy="11.7" r="0.9" fill="#fde047"/><circle cx="14.9" cy="16.9" r="1.4" fill="#1e293b"/><circle cx="21.1" cy="16.9" r="1.4" fill="#1e293b"/><circle cx="15.3" cy="16.3" r="0.5" fill="#ffffff"/><circle cx="21.5" cy="16.3" r="0.5" fill="#ffffff"/><ellipse cx="12.8" cy="18.9" rx="1.7" ry="1" fill="#fb7185" opacity="0.8"/><ellipse cx="23.2" cy="18.9" rx="1.7" ry="1" fill="#fb7185" opacity="0.8"/><path d="M16 19.8C16.8 21.1 19.2 21.1 20 19.8" stroke="#be185d" stroke-width="1.35" stroke-linecap="round"/></svg>`,
     chung: `<svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="45" height="33" rx="16.5" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.8"/><path d="M6.8 31C7.6 26.5 10.4 24.8 14.5 24.8C18.6 24.8 21.4 26.5 22.2 31" fill="#0284c7"/><circle cx="14.5" cy="17.5" r="6.8" fill="#ffedd5" stroke="#fdba74" stroke-width="0.9"/><path d="M7.8 16.8C7.8 12.2 10.8 9.6 14.7 9.6C18.7 9.6 21.4 12.2 21.2 16.8C20 14.7 18.2 13.8 16 14C14.5 13 12.5 13.2 11.2 14.4C9.8 14.2 8.6 15.2 7.8 16.8Z" fill="#1e293b"/><circle cx="12.2" cy="17.8" r="1.1" fill="#1e293b"/><circle cx="16.8" cy="17.8" r="1.1" fill="#1e293b"/><ellipse cx="10.4" cy="19.3" rx="1.2" ry="0.7" fill="#fda4af" opacity="0.8"/><ellipse cx="18.6" cy="19.3" rx="1.2" ry="0.7" fill="#fda4af" opacity="0.8"/><path d="M13 20.2C13.7 21.2 15.3 21.2 16 20.2" stroke="#9a3412" stroke-width="1.2" stroke-linecap="round"/><path d="M26 17.5C26 12.4 29.2 9.6 33.5 9.6C37.8 9.6 41 12.4 41 17.5V23.8C41 25 39.8 25.6 38.6 25.3H28.4C27.2 25.6 26 25 26 23.8V17.5Z" fill="#4a2511"/><path d="M26 31C26.8 26.5 29.4 24.8 33.5 24.8C37.6 24.8 40.2 26.5 41 31" fill="#ec4899"/><circle cx="33.5" cy="17.8" r="6.5" fill="#ffedd5" stroke="#fdba74" stroke-width="0.9"/><path d="M27.1 17.2C27.3 12.9 30 10.8 33.5 10.8C37 10.8 39.7 12.9 39.9 17.2C38.5 15 36.8 14.2 35.3 14.6C34.2 13.7 32.8 13.7 31.7 14.6C30.2 14.2 28.5 15 27.1 17.2Z" fill="#4a2511"/><circle cx="38.5" cy="13.2" r="1.7" fill="#f43f5e"/><circle cx="31.2" cy="18" r="1.1" fill="#1e293b"/><circle cx="35.8" cy="18" r="1.1" fill="#1e293b"/><ellipse cx="29.4" cy="19.5" rx="1.2" ry="0.7" fill="#fb7185" opacity="0.8"/><ellipse cx="37.6" cy="19.5" rx="1.2" ry="0.7" fill="#fb7185" opacity="0.8"/><path d="M32 20.4C32.7 21.3 34.3 21.3 35 20.4" stroke="#be185d" stroke-width="1.2" stroke-linecap="round"/><path d="M24 12.6C24 12.6 20.6 10.2 20.6 8.2C20.6 7.1 21.5 6.3 22.5 6.3C23.2 6.3 23.7 6.7 24 7.3C24.3 6.7 24.8 6.3 25.5 6.3C26.5 6.3 27.4 7.1 27.4 8.2C27.4 10.2 24 12.6 24 12.6Z" fill="#f43f5e"/></svg>`,
+    vayno: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M18 8.2L28.2 25.6C28.8 26.6 28.1 27.8 26.9 27.8H9.1C7.9 27.8 7.2 26.6 7.8 25.6L18 8.2Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/><rect x="16.4" y="14.2" width="3.2" height="7.4" rx="1.6" fill="#ffffff"/><circle cx="18" cy="24.2" r="1.75" fill="#ffffff"/></svg>`,
   };
 
   function chibiHTML(key, sizeClass = 'ico-sm') {
@@ -2363,6 +2592,7 @@ select.input-sm:focus {
   ];
 
   const SPENDER_MAP = Object.fromEntries(SPENDERS.map((s) => [s.key, s]));
+  const DEBT_MONTHLY_LIMIT = 20000000; // Cảnh báo nếu tổng Vay Nợ trong 1 tháng > 20 triệu
 
   const SEED_TS = 1796342400000;
   // Mặc định để trống để bảo mật khi đưa lên GitHub Pages;
@@ -2378,6 +2608,8 @@ select.input-sm:focus {
     selectedGroup: 'Chi',
     selectedSubCategory: 'Ăn uống',
     selectedSpender: 'Sang',
+    selectedFundingSource: 'Quỹ chung',
+    selectedIncomeSource: 'Thu nhập',
     filterYear: new Date().getFullYear(),
     filterMonth: 'all',
     chartRangeMode: '12months',
@@ -2455,6 +2687,19 @@ select.input-sm:focus {
     return (s === 'phương' || s === 'phuong') ? 'Phương' : 'Sang';
   }
 
+  function normalizeFundingSource(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (s.includes('tiết kiệm') || s.includes('tiet kiem')) return 'Tiết kiệm';
+    if (s.includes('đầu tư') || s.includes('dau tu')) return 'Đầu tư';
+    return 'Quỹ chung';
+  }
+
+  function normalizeIncomeSource(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (s.includes('vay') || s.includes('nợ') || s === 'no') return 'Vay Nợ';
+    return 'Thu nhập';
+  }
+
   function getCategoryColor(catName) {
     if (CATEGORY_COLOR_MAP[catName]) return CATEGORY_COLOR_MAP[catName];
     const idx = Math.max(0, state.categories.indexOf(catName));
@@ -2502,6 +2747,8 @@ select.input-sm:focus {
       group,
       subCategory: group === 'Chi' ? String(raw.subCategory || 'Khác').trim() : '',
       spender: group === 'Chi' ? normalizeSpender(raw.spender || raw.author, 'Chi tiêu chung') : '',
+      fundingSource: group === 'Chi' ? normalizeFundingSource(raw.fundingSource) : '',
+      incomeSource: group === 'Thu' ? normalizeIncomeSource(raw.incomeSource) : '',
       note: String(raw.note || '').trim(),
       author,
       updatedAt: Number(raw.updatedAt) || SEED_TS,
@@ -2864,9 +3111,18 @@ select.input-sm:focus {
       label: `T${i + 1}`,
       fullLabel: `Tháng ${i + 1}/${year}`,
       income: 0,
+      debtIncome: 0,
       expense: 0,
+      expFromCommon: 0,
+      expFromSaving: 0,
+      expFromInvest: 0,
+      savingAdded: 0,
+      investAdded: 0,
       saving: 0,
       invest: 0,
+      netSaving: 0,
+      netInvest: 0,
+      commonFund: 0,
       byCategory: {},
       bySpender: { 'Sang': 0, 'Phương': 0, 'Chi tiêu chung': 0 },
       bySpenderCategory: { 'Sang': {}, 'Phương': {}, 'Chi tiêu chung': {} },
@@ -2878,14 +3134,25 @@ select.input-sm:focus {
       const { month } = parseDateParts(t.date);
       if (month < 1 || month > 12) return;
       const bucket = months[month - 1];
-      if (t.group === 'Thu') bucket.income += t.amount;
-      else if (t.group === 'Tiết kiệm') bucket.saving += t.amount;
-      else if (t.group === 'Đầu tư') bucket.invest += t.amount;
-      else {
+      if (t.group === 'Thu') {
+        bucket.income += t.amount;
+        if (normalizeIncomeSource(t.incomeSource) === 'Vay Nợ') {
+          bucket.debtIncome += t.amount;
+        }
+      } else if (t.group === 'Tiết kiệm') {
+        bucket.savingAdded += t.amount;
+      } else if (t.group === 'Đầu tư') {
+        bucket.investAdded += t.amount;
+      } else {
         const sp = normalizeSpender(t.spender || t.author, 'Chi tiêu chung');
         const cat = t.subCategory || 'Khác';
+        const src = normalizeFundingSource(t.fundingSource);
         bucket.bySpender[sp] = (bucket.bySpender[sp] || 0) + t.amount;
         bucket.bySpenderCategory[sp][cat] = (bucket.bySpenderCategory[sp][cat] || 0) + t.amount;
+
+        if (src === 'Tiết kiệm') bucket.expFromSaving += t.amount;
+        else if (src === 'Đầu tư') bucket.expFromInvest += t.amount;
+        else bucket.expFromCommon += t.amount;
 
         if (spenderFilter === 'all' || sp === spenderFilter) {
           bucket.expense += t.amount;
@@ -2894,7 +3161,26 @@ select.input-sm:focus {
       }
     });
 
+    months.forEach((m) => {
+      m.netSaving = m.savingAdded - m.expFromSaving;
+      m.netInvest = m.investAdded - m.expFromInvest;
+      m.saving = Math.max(0, m.netSaving);
+      m.invest = Math.max(0, m.netInvest);
+      m.commonFund = m.income - m.savingAdded - m.investAdded - m.expFromCommon;
+    });
+
     return months;
+  }
+
+  function getMonthDebtTotal(year, month, excludeId = '') {
+    let sum = 0;
+    state.transactions.forEach((t) => {
+      if (excludeId && t.id === excludeId) return;
+      if (t.group !== 'Thu' || normalizeIncomeSource(t.incomeSource) !== 'Vay Nợ') return;
+      const p = parseDateParts(t.date);
+      if (p.year === year && p.month === month) sum += t.amount;
+    });
+    return sum;
   }
 
   // ---------- Render UI ----------
@@ -2913,6 +3199,69 @@ select.input-sm:focus {
     document.querySelectorAll('.spender-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.spender === state.selectedSpender);
     });
+  }
+
+  function renderSourceButtons() {
+    document.querySelectorAll('[data-source]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.source === state.selectedFundingSource);
+    });
+    const hint = $('fundingSourceHint');
+    if (hint) {
+      hint.innerHTML = `Khoản chi này sẽ tự động trừ trực tiếp vào nguồn <strong>${escapeHTML(state.selectedFundingSource)}</strong>`;
+    }
+    document.querySelectorAll('[data-income-source]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.incomeSource === state.selectedIncomeSource);
+    });
+    updateDebtInlineStatus();
+  }
+
+  function updateDebtInlineStatus() {
+    const box = $('debtInlineStatus');
+    if (!box) return;
+    if (state.selectedGroup !== 'Thu' || state.selectedIncomeSource !== 'Vay Nợ') {
+      box.classList.add('hidden');
+      return;
+    }
+    const dateVal = $('txDate').value || getTodayISO(0);
+    const { year, month } = parseDateParts(dateVal);
+    if (!year || !month) {
+      box.classList.add('hidden');
+      return;
+    }
+    const editingId = $('editingId').value || '';
+    const existingDebt = getMonthDebtTotal(year, month, editingId);
+    const draftAmount = parseAmountInput($('txAmount').value);
+    const projected = existingDebt + draftAmount;
+
+    box.classList.remove('hidden');
+    if (projected > DEBT_MONTHLY_LIMIT) {
+      box.classList.add('over-limit');
+      box.innerHTML = `⚠️ <strong>Cảnh báo vượt 20 triệu!</strong> Tổng Vay Nợ Tháng ${month}/${year} sẽ là <strong>${formatVND(projected)}</strong> (vượt ${formatVND(projected - DEBT_MONTHLY_LIMIT)}).`;
+    } else {
+      box.classList.remove('over-limit');
+      box.innerHTML = `Theo dõi Vay Nợ Tháng ${month}/${year}: đang có <strong>${formatVND(existingDebt)}</strong>${draftAmount > 0 ? ` → sau khi lưu: <strong>${formatVND(projected)}</strong>` : ''} / hạn mức 20.000.000 đ.`;
+    }
+  }
+
+  function renderDebtAlertBanner() {
+    const banner = $('debtAlertBanner');
+    if (!banner) return;
+    const months = getMonthlyAggregation(state.filterYear, 'all');
+    const overMonths = months.filter((m) => {
+      if (state.filterMonth !== 'all' && m.month !== Number(state.filterMonth)) return false;
+      return m.debtIncome > DEBT_MONTHLY_LIMIT;
+    });
+
+    if (overMonths.length === 0) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    banner.classList.remove('hidden');
+    $('debtAlertTitle').textContent = `Cảnh báo: Số tiền Vay Nợ vượt quá 20.000.000 đ trong ${overMonths.length} tháng!`;
+    $('debtAlertDesc').innerHTML = overMonths
+      .map((m) => `<strong>${m.fullLabel}</strong>: ${formatVND(m.debtIncome)} <em>(vượt ${formatVND(m.debtIncome - DEBT_MONTHLY_LIMIT)})</em>`)
+      .join(' · ');
   }
 
   function renderYearOptions() {
@@ -2957,6 +3306,8 @@ select.input-sm:focus {
 
     const subWrap = $('subCategoryWrap');
     const spenderWrap = $('spenderWrap');
+    const fundingWrap = $('fundingSourceWrap');
+    const incomeSrcWrap = $('incomeSourceWrap');
     const submitBtn = $('btnSubmitTx');
     const submitLabel = $('btnSubmitLabel');
     const isEditing = Boolean($('editingId').value);
@@ -2966,59 +3317,115 @@ select.input-sm:focus {
     if (state.selectedGroup === 'Chi') {
       subWrap.classList.remove('hidden');
       spenderWrap.classList.remove('hidden');
+      fundingWrap.classList.remove('hidden');
+      incomeSrcWrap.classList.add('hidden');
       submitBtn.classList.add('mode-expense');
       submitLabel.textContent = isEditing ? 'Cập nhật khoản Chi' : 'Lưu khoản Chi';
     } else if (state.selectedGroup === 'Thu') {
       subWrap.classList.add('hidden');
       spenderWrap.classList.add('hidden');
+      fundingWrap.classList.add('hidden');
+      incomeSrcWrap.classList.remove('hidden');
       submitBtn.classList.add('mode-income');
-      submitLabel.textContent = isEditing ? 'Cập nhật khoản Thu' : 'Lưu khoản Thu';
+      submitLabel.textContent = isEditing ? 'Cập nhật khoản Thu' : (state.selectedIncomeSource === 'Vay Nợ' ? 'Lưu khoản Vay Nợ' : 'Lưu khoản Thu');
     } else if (state.selectedGroup === 'Tiết kiệm') {
       subWrap.classList.add('hidden');
       spenderWrap.classList.add('hidden');
+      fundingWrap.classList.add('hidden');
+      incomeSrcWrap.classList.add('hidden');
       submitBtn.classList.add('mode-saving');
       submitLabel.textContent = isEditing ? 'Cập nhật Tiết kiệm' : 'Lưu khoản Tiết kiệm';
     } else {
       subWrap.classList.add('hidden');
       spenderWrap.classList.add('hidden');
+      fundingWrap.classList.add('hidden');
+      incomeSrcWrap.classList.add('hidden');
       submitBtn.classList.add('mode-invest');
       submitLabel.textContent = isEditing ? 'Cập nhật Đầu tư' : 'Lưu khoản Đầu tư';
     }
+    updateDebtInlineStatus();
   }
 
   function renderKPIs() {
     const list = getPeriodTransactions();
-    let income = 0, expense = 0, saving = 0, invest = 0;
+    let income = 0, debtIncome = 0, expense = 0;
+    let savingAdded = 0, investAdded = 0;
+    let expFromCommon = 0, expFromSaving = 0, expFromInvest = 0;
     let incCount = 0, expCount = 0, savCount = 0, invCount = 0;
 
     list.forEach((t) => {
-      if (t.group === 'Thu') { income += t.amount; incCount++; }
-      else if (t.group === 'Tiết kiệm') { saving += t.amount; savCount++; }
-      else if (t.group === 'Đầu tư') { invest += t.amount; invCount++; }
-      else { expense += t.amount; expCount++; }
+      if (t.group === 'Thu') {
+        income += t.amount;
+        incCount++;
+        if (normalizeIncomeSource(t.incomeSource) === 'Vay Nợ') debtIncome += t.amount;
+      } else if (t.group === 'Tiết kiệm') {
+        savingAdded += t.amount;
+        savCount++;
+      } else if (t.group === 'Đầu tư') {
+        investAdded += t.amount;
+        invCount++;
+      } else {
+        expense += t.amount;
+        expCount++;
+        const src = normalizeFundingSource(t.fundingSource);
+        if (src === 'Tiết kiệm') expFromSaving += t.amount;
+        else if (src === 'Đầu tư') expFromInvest += t.amount;
+        else expFromCommon += t.amount;
+      }
     });
 
-    const balance = income - expense - saving - invest;
+    // Chi từ nguồn nào tự động trừ trực tiếp trong nguồn đó
+    const netSaving = savingAdded - expFromSaving;
+    const netInvest = investAdded - expFromInvest;
+    const commonFund = income - savingAdded - investAdded - expFromCommon;
     const periodLabel = state.filterMonth === 'all' ? `Năm ${state.filterYear}` : `Tháng ${state.filterMonth}/${state.filterYear}`;
 
     $('kpiIncome').textContent = formatVND(income);
-    $('kpiIncomeMeta').textContent = `${incCount} khoản thu · ${periodLabel}`;
+    $('kpiIncomeMeta').textContent = debtIncome > 0
+      ? `${incCount} khoản · Vay nợ: ${formatCompact(debtIncome)}`
+      : `${incCount} khoản thu · ${periodLabel}`;
 
     $('kpiExpense').textContent = formatVND(expense);
     $('kpiExpenseMeta').textContent = `${expCount} khoản chi${income > 0 ? ` · ${Math.round((expense / income) * 100)}% thu` : ''}`;
 
-    $('kpiSaving').textContent = formatVND(saving);
-    $('kpiSavingMeta').textContent = `${savCount} khoản${income > 0 ? ` · ${Math.round((saving / income) * 100)}% thu` : ''}`;
+    const savEl = $('kpiSaving');
+    savEl.textContent = formatVND(netSaving);
+    savEl.classList.toggle('negative', netSaving < 0);
+    $('kpiSavingMeta').textContent = expFromSaving > 0
+      ? `Nạp ${formatCompact(savingAdded)} − Chi ${formatCompact(expFromSaving)}`
+      : `${savCount} khoản${income > 0 ? ` · ${Math.round((savingAdded / income) * 100)}% thu` : ''}`;
 
-    $('kpiInvest').textContent = formatVND(invest);
-    $('kpiInvestMeta').textContent = `${invCount} khoản${income > 0 ? ` · ${Math.round((invest / income) * 100)}% thu` : ''}`;
+    const invEl = $('kpiInvest');
+    invEl.textContent = formatVND(netInvest);
+    invEl.classList.toggle('negative', netInvest < 0);
+    $('kpiInvestMeta').textContent = expFromInvest > 0
+      ? `Nạp ${formatCompact(investAdded)} − Chi ${formatCompact(expFromInvest)}`
+      : `${invCount} khoản${income > 0 ? ` · ${Math.round((investAdded / income) * 100)}% thu` : ''}`;
 
     const balEl = $('kpiBalance');
-    balEl.textContent = formatVND(balance);
-    balEl.classList.toggle('negative', balance < 0);
-    $('kpiBalanceMeta').textContent = balance >= 0 ? 'Thu − Chi − Tiết kiệm − Đầu tư' : 'Đang vượt quá tổng Thu';
+    balEl.textContent = formatVND(commonFund);
+    balEl.classList.toggle('negative', commonFund < 0);
+    $('kpiBalanceMeta').textContent = commonFund >= 0
+      ? (expFromCommon > 0 ? `Đã chi quỹ chung: ${formatCompact(expFromCommon)}` : 'Thu − Tiết kiệm − Đầu tư − Chi quỹ chung')
+      : 'Quỹ chung đang bị âm';
 
     $('historyCountBadge').textContent = String(list.length);
+    renderDebtAlertBanner();
+  }
+
+  function renderSourceBadge(tx) {
+    if (tx.group === 'Chi') {
+      const src = normalizeFundingSource(tx.fundingSource);
+      if (src === 'Tiết kiệm') return `<span class="pill pill-source-saving">Từ Tiết kiệm</span>`;
+      if (src === 'Đầu tư') return `<span class="pill pill-source-invest">Từ Đầu tư</span>`;
+      return `<span class="pill pill-source-common">Quỹ chung</span>`;
+    }
+    if (tx.group === 'Thu') {
+      const inc = normalizeIncomeSource(tx.incomeSource);
+      if (inc === 'Vay Nợ') return `<span class="pill pill-debt">${chibiHTML('vayno', 'ico-xs')}<span>Vay Nợ</span></span>`;
+      return `<span class="pill pill-source-income">Thu nhập</span>`;
+    }
+    return '<span style="color:#94a3b8">—</span>';
   }
 
   function renderSpenderBadge(spender) {
@@ -3051,15 +3458,19 @@ select.input-sm:focus {
         const meta = GROUP_META[t.group] || GROUP_META.Chi;
         const subTag = t.group === 'Chi' && t.subCategory ? `<span>·</span><span>${escapeHTML(t.subCategory)}</span>` : '';
         const spenderTag = t.group === 'Chi' ? renderSpenderBadge(t.spender || 'Chi tiêu chung') : '';
+        const srcTag = (t.group === 'Chi' && normalizeFundingSource(t.fundingSource) !== 'Quỹ chung')
+          ? renderSourceBadge(t)
+          : (t.group === 'Thu' && normalizeIncomeSource(t.incomeSource) === 'Vay Nợ' ? renderSourceBadge(t) : '');
 
         return `
           <div class="recent-item">
             <div class="recent-left">
-              <div class="recent-badge" style="background:${meta.bg}">${chibiHTML(meta.chibi, 'ico-md')}</div>
+              <div class="recent-badge" style="background:${meta.bg}">${chibiHTML(t.group === 'Thu' && normalizeIncomeSource(t.incomeSource) === 'Vay Nợ' ? 'vayno' : meta.chibi, 'ico-md')}</div>
               <div class="recent-info">
                 <div class="recent-title" title="${escapeHTML(t.title)}">${escapeHTML(t.title)}</div>
                 <div class="recent-meta">
                   ${spenderTag}
+                  ${srcTag}
                   <span>${formatDateVN(t.date)}</span>
                   <span>·</span>
                   <span>${meta.short}</span>
@@ -3211,14 +3622,19 @@ select.input-sm:focus {
       el.addEventListener('mouseenter', (ev) => {
         const m = monthMap.get(Number(el.dataset.month));
         if (!m) return;
-        const net = m.income - m.expense - m.saving - m.invest;
+        const debtLine = m.debtIncome > 0
+          ? `<div class="tt-row"><span class="tt-label" style="padding-left:14px;color:${m.debtIncome > DEBT_MONTHLY_LIMIT ? '#fca5a5' : '#fcd34d'}">↳ Vay Nợ${m.debtIncome > DEBT_MONTHLY_LIMIT ? ' ⚠️ >20tr' : ''}</span><span class="tt-val" style="color:${m.debtIncome > DEBT_MONTHLY_LIMIT ? '#fca5a5' : '#fcd34d'}">${formatVND(m.debtIncome)}</span></div>`
+          : '';
+        const savExtra = m.expFromSaving > 0 ? ` (nạp ${formatCompact(m.savingAdded)} − chi ${formatCompact(m.expFromSaving)})` : '';
+        const invExtra = m.expFromInvest > 0 ? ` (nạp ${formatCompact(m.investAdded)} − chi ${formatCompact(m.expFromInvest)})` : '';
         showTooltip(ev, `
           <div class="tt-title">${m.fullLabel}</div>
           <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#0f9d6e"></span>Thu</span><span class="tt-val">${formatVND(m.income)}</span></div>
-          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#e5484d"></span>Chi</span><span class="tt-val">${formatVND(m.expense)}</span></div>
-          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#0284c7"></span>Tiết kiệm</span><span class="tt-val">${formatVND(m.saving)}</span></div>
-          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#7c3aed"></span>Đầu tư</span><span class="tt-val">${formatVND(m.invest)}</span></div>
-          <div class="tt-row tt-divider"><span class="tt-label">Quỹ còn lại</span><span class="tt-val" style="color:${net >= 0 ? '#6ee7b7' : '#fda4af'}">${formatVND(net)}</span></div>`);
+          ${debtLine}
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#e5484d"></span>Tổng Chi</span><span class="tt-val">${formatVND(m.expense)}</span></div>
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#0284c7"></span>Tiết kiệm còn${savExtra}</span><span class="tt-val" style="color:${m.netSaving < 0 ? '#fda4af' : ''}">${formatVND(m.netSaving)}</span></div>
+          <div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:#7c3aed"></span>Đầu tư còn${invExtra}</span><span class="tt-val" style="color:${m.netInvest < 0 ? '#fda4af' : ''}">${formatVND(m.netInvest)}</span></div>
+          <div class="tt-row tt-divider"><span class="tt-label">Quỹ chung còn lại</span><span class="tt-val" style="color:${m.commonFund >= 0 ? '#6ee7b7' : '#fda4af'}">${formatVND(m.commonFund)}</span></div>`);
       });
       el.addEventListener('mousemove', moveTooltip);
       el.addEventListener('mouseleave', hideTooltip);
@@ -3454,6 +3870,7 @@ select.input-sm:focus {
     const groupFilter = $('filterGroup').value;
     const subFilter = $('filterSubCat').value;
     const spenderFilter = $('filterSpender').value;
+    const sourceFilter = $('filterSource').value;
 
     const list = getPeriodTransactions()
       .filter((t) => {
@@ -3461,8 +3878,15 @@ select.input-sm:focus {
         if (groupFilter !== 'all' && t.group !== groupFilter) return false;
         if (subFilter !== 'all' && t.subCategory !== subFilter) return false;
         if (spenderFilter !== 'all' && (t.group !== 'Chi' || t.spender !== spenderFilter)) return false;
+        if (sourceFilter !== 'all') {
+          if (sourceFilter === 'Thu nhập' || sourceFilter === 'Vay Nợ') {
+            if (t.group !== 'Thu' || normalizeIncomeSource(t.incomeSource) !== sourceFilter) return false;
+          } else {
+            if (t.group !== 'Chi' || normalizeFundingSource(t.fundingSource) !== sourceFilter) return false;
+          }
+        }
         if (q) {
-          const hay = `${t.title} ${t.note} ${t.subCategory} ${t.group} ${t.spender} ${t.author}`.toLowerCase();
+          const hay = `${t.title} ${t.note} ${t.subCategory} ${t.group} ${t.spender} ${t.fundingSource} ${t.incomeSource} ${t.author}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -3470,7 +3894,7 @@ select.input-sm:focus {
       .sort((a, b) => b.date.localeCompare(a.date) || (b.updatedAt || 0) - (a.updatedAt || 0));
 
     if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><strong>Không tìm thấy khoản ghi chép nào</strong>Thử đổi tháng/năm ở thanh trên cùng hoặc bấm "Xóa lọc".</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><strong>Không tìm thấy khoản ghi chép nào</strong>Thử đổi tháng/năm ở thanh trên cùng hoặc bấm "Xóa lọc".</div></td></tr>`;
       return;
     }
 
@@ -3481,6 +3905,7 @@ select.input-sm:focus {
           ? `<span class="pill pill-subcat"><span class="cat-chip-dot" style="background:${getCategoryColor(t.subCategory)}"></span>${escapeHTML(t.subCategory)}</span>`
           : `<span style="color:#94a3b8">—</span>`;
         const spenderCell = t.group === 'Chi' ? renderSpenderBadge(t.spender || 'Chi tiêu chung') : `<span style="color:#94a3b8">—</span>`;
+        const sourceCell = renderSourceBadge(t);
 
         return `
           <tr>
@@ -3490,6 +3915,7 @@ select.input-sm:focus {
             <td><span class="pill ${meta.pillClass}">${chibiHTML(meta.chibi, 'ico-xs')}<span>${meta.short}</span></span></td>
             <td>${subCell}</td>
             <td>${spenderCell}</td>
+            <td>${sourceCell}</td>
             <td class="col-right ${meta.amtClass}" style="font-weight:700">${meta.prefix}${formatVND(t.amount)}</td>
             <td style="color:#64748b">${escapeHTML(t.note) || '—'}</td>
             <td class="col-center">
@@ -3512,16 +3938,24 @@ select.input-sm:focus {
       <tr>
         <th>Tháng</th>
         <th class="col-right">Tổng Thu</th>
-        <th class="col-right">Tiết kiệm</th>
-        <th class="col-right">Đầu tư</th>
+        <th class="col-right" style="color:#b45309">Vay Nợ</th>
+        <th class="col-right">Tiết kiệm còn</th>
+        <th class="col-right">Đầu tư còn</th>
         <th class="col-right">Tổng Chi</th>
+        <th class="col-right">Chi: Quỹ chung</th>
+        <th class="col-right" style="color:var(--saving)">Chi: Tiết kiệm</th>
+        <th class="col-right" style="color:var(--invest)">Chi: Đầu tư</th>
         <th class="col-right" style="color:var(--sang)">Chi: Sang</th>
         <th class="col-right" style="color:var(--phuong)">Chi: Phương</th>
         <th class="col-right" style="color:var(--shared)">Chi: Chung</th>
         ${cats.map((c) => `<th class="col-right">${escapeHTML(c)}</th>`).join('')}
       </tr>`;
 
-    const totals = { income: 0, saving: 0, invest: 0, expense: 0, spSang: 0, spPhuong: 0, spChung: 0, byCat: {} };
+    const totals = {
+      income: 0, debt: 0, netSaving: 0, netInvest: 0, expense: 0,
+      expCommon: 0, expSaving: 0, expInvest: 0,
+      spSang: 0, spPhuong: 0, spChung: 0, byCat: {},
+    };
     cats.forEach((c) => (totals.byCat[c] = 0));
 
     $('summaryTableBody').innerHTML = months
@@ -3531,15 +3965,24 @@ select.input-sm:focus {
         const spChung = m.bySpender['Chi tiêu chung'] || 0;
 
         totals.income += m.income;
-        totals.saving += m.saving;
-        totals.invest += m.invest;
+        totals.debt += m.debtIncome;
+        totals.netSaving += m.netSaving;
+        totals.netInvest += m.netInvest;
         totals.expense += m.expense;
+        totals.expCommon += m.expFromCommon;
+        totals.expSaving += m.expFromSaving;
+        totals.expInvest += m.expFromInvest;
         totals.spSang += spSang;
         totals.spPhuong += spPhuong;
         totals.spChung += spChung;
 
-        const hasData = m.income || m.saving || m.invest || m.expense;
+        const hasData = m.income || m.savingAdded || m.investAdded || m.expense;
         const dimStyle = hasData ? '' : 'color:#94a3b8';
+        const debtOver = m.debtIncome > DEBT_MONTHLY_LIMIT;
+        const debtStyle = debtOver
+          ? 'color:#dc2626;font-weight:800;background:#fef2f2'
+          : (m.debtIncome > 0 ? 'color:#b45309;font-weight:600' : 'color:#cbd5e1');
+
         const catCells = cats.map((c) => {
           const val = m.byCategory[c] || 0;
           totals.byCat[c] += val;
@@ -3550,9 +3993,13 @@ select.input-sm:focus {
           <tr style="${dimStyle}">
             <td style="font-weight:700">Tháng ${m.month}</td>
             <td class="col-right ${m.income ? 'amt-income' : ''}" style="font-weight:600">${m.income.toLocaleString('vi-VN')}</td>
-            <td class="col-right ${m.saving ? 'amt-saving' : ''}" style="font-weight:600">${m.saving.toLocaleString('vi-VN')}</td>
-            <td class="col-right ${m.invest ? 'amt-invest' : ''}" style="font-weight:600">${m.invest.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${debtStyle}">${debtOver ? '⚠️ ' : ''}${m.debtIncome.toLocaleString('vi-VN')}</td>
+            <td class="col-right ${m.netSaving < 0 ? 'amt-expense' : (m.netSaving ? 'amt-saving' : '')}" style="font-weight:600">${m.netSaving.toLocaleString('vi-VN')}</td>
+            <td class="col-right ${m.netInvest < 0 ? 'amt-expense' : (m.netInvest ? 'amt-invest' : '')}" style="font-weight:600">${m.netInvest.toLocaleString('vi-VN')}</td>
             <td class="col-right ${m.expense ? 'amt-expense' : ''}" style="font-weight:700">${m.expense.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${m.expFromCommon ? 'font-weight:600' : 'color:#cbd5e1'}">${m.expFromCommon.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${m.expFromSaving ? 'color:var(--saving);font-weight:600' : 'color:#cbd5e1'}">${m.expFromSaving.toLocaleString('vi-VN')}</td>
+            <td class="col-right" style="${m.expFromInvest ? 'color:var(--invest);font-weight:600' : 'color:#cbd5e1'}">${m.expFromInvest.toLocaleString('vi-VN')}</td>
             <td class="col-right" style="${spSang ? 'color:var(--sang);font-weight:600' : 'color:#cbd5e1'}">${spSang.toLocaleString('vi-VN')}</td>
             <td class="col-right" style="${spPhuong ? 'color:var(--phuong);font-weight:600' : 'color:#cbd5e1'}">${spPhuong.toLocaleString('vi-VN')}</td>
             <td class="col-right" style="${spChung ? 'color:var(--shared);font-weight:600' : 'color:#cbd5e1'}">${spChung.toLocaleString('vi-VN')}</td>
@@ -3565,9 +4012,13 @@ select.input-sm:focus {
       <tr>
         <td>Cả năm ${state.filterYear}</td>
         <td class="col-right amt-income">${totals.income.toLocaleString('vi-VN')}</td>
-        <td class="col-right amt-saving">${totals.saving.toLocaleString('vi-VN')}</td>
-        <td class="col-right amt-invest">${totals.invest.toLocaleString('vi-VN')}</td>
+        <td class="col-right" style="color:${totals.debt > 0 ? '#b45309' : ''}">${totals.debt.toLocaleString('vi-VN')}</td>
+        <td class="col-right ${totals.netSaving < 0 ? 'amt-expense' : 'amt-saving'}">${totals.netSaving.toLocaleString('vi-VN')}</td>
+        <td class="col-right ${totals.netInvest < 0 ? 'amt-expense' : 'amt-invest'}">${totals.netInvest.toLocaleString('vi-VN')}</td>
         <td class="col-right amt-expense">${totals.expense.toLocaleString('vi-VN')}</td>
+        <td class="col-right">${totals.expCommon.toLocaleString('vi-VN')}</td>
+        <td class="col-right" style="color:var(--saving)">${totals.expSaving.toLocaleString('vi-VN')}</td>
+        <td class="col-right" style="color:var(--invest)">${totals.expInvest.toLocaleString('vi-VN')}</td>
         <td class="col-right" style="color:var(--sang)">${totals.spSang.toLocaleString('vi-VN')}</td>
         <td class="col-right" style="color:var(--phuong)">${totals.spPhuong.toLocaleString('vi-VN')}</td>
         <td class="col-right" style="color:var(--shared)">${totals.spChung.toLocaleString('vi-VN')}</td>
@@ -3594,6 +4045,7 @@ select.input-sm:focus {
   function renderAll() {
     renderAuthorUI();
     renderSpenderButtons();
+    renderSourceButtons();
     renderYearOptions();
     renderCategoryChips();
     updateFormGroupUI();
@@ -3637,6 +4089,9 @@ select.input-sm:focus {
         state.selectedSubCategory = tx.subCategory;
       }
       state.selectedSpender = normalizeSpender(tx.spender, 'Chi tiêu chung');
+      state.selectedFundingSource = normalizeFundingSource(tx.fundingSource);
+    } else if (tx.group === 'Thu') {
+      state.selectedIncomeSource = normalizeIncomeSource(tx.incomeSource);
     }
 
     $('txAmount').value = formatAmountInput(tx.amount);
@@ -3646,6 +4101,7 @@ select.input-sm:focus {
 
     renderCategoryChips();
     renderSpenderButtons();
+    renderSourceButtons();
     updateFormGroupUI();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     $('txTitle').focus();
@@ -3673,7 +4129,7 @@ select.input-sm:focus {
 
   // ---------- Export CSV ----------
   function exportToCsv() {
-    const headers = ['STT', 'Ngày', 'Khoản thu chi', 'Số tiền', 'Danh mục thu chi', 'Danh mục chi tiêu', 'Người chi', 'Ghi chú'];
+    const headers = ['STT', 'Ngày', 'Khoản thu chi', 'Số tiền', 'Danh mục thu chi', 'Danh mục chi tiêu', 'Người chi', 'Ghi chú', 'Nguồn tiền'];
     const sorted = state.transactions.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     const csvEscape = (v) => {
       const s = String(v ?? '');
@@ -3688,6 +4144,7 @@ select.input-sm:focus {
       t.group === 'Chi' ? t.subCategory : '',
       t.group === 'Chi' ? (t.spender || 'Chi tiêu chung') : '',
       t.note || '',
+      t.group === 'Chi' ? normalizeFundingSource(t.fundingSource) : (t.group === 'Thu' ? normalizeIncomeSource(t.incomeSource) : ''),
     ]);
     const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map(csvEscape).join(',')).join('\r\n');
     downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), `Chi_Tieu_Sang_Phuong_${getTodayISO(0)}.csv`);
@@ -3838,6 +4295,8 @@ select.input-sm:focus {
           ? normalizeSpender(colGIsSpender ? r.G : state.currentAuthor, 'Chi tiêu chung')
           : '';
         const note = String(colGIsSpender ? (r.H || '') : (r.G || '')).trim();
+        const fundingSource = group === 'Chi' ? normalizeFundingSource(r.I) : '';
+        const incomeSource = group === 'Thu' ? normalizeIncomeSource(r.I) : '';
         importedTx.push({
           id: `imp-${now}-${idx}`,
           date: dateISO,
@@ -3846,6 +4305,8 @@ select.input-sm:focus {
           group,
           subCategory: subCat,
           spender,
+          fundingSource,
+          incomeSource,
           note,
           author: state.currentAuthor,
           updatedAt: now,
@@ -3918,20 +4379,51 @@ select.input-sm:focus {
       });
     });
 
+    document.querySelectorAll('[data-source]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedFundingSource = btn.dataset.source;
+        renderSourceButtons();
+      });
+    });
+
+    document.querySelectorAll('[data-income-source]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedIncomeSource = btn.dataset.incomeSource;
+        renderSourceButtons();
+        updateFormGroupUI();
+      });
+    });
+
+    $('btnViewDebtHistory').addEventListener('click', () => {
+      switchTab('history');
+      $('filterGroup').value = 'Thu';
+      $('filterSource').value = 'Vay Nợ';
+      $('filterSubCat').value = 'all';
+      $('filterSpender').value = 'all';
+      renderHistoryTable();
+    });
+
     $('txAmount').addEventListener('input', (e) => {
       const num = parseAmountInput(e.target.value);
       e.target.value = num ? formatAmountInput(num) : '';
+      updateDebtInlineStatus();
     });
+
+    $('txDate').addEventListener('change', updateDebtInlineStatus);
 
     document.querySelectorAll('.chip-amt').forEach((btn) => {
       btn.addEventListener('click', () => {
         $('txAmount').value = formatAmountInput(parseAmountInput($('txAmount').value) + Number(btn.dataset.add));
         $('txAmount').focus();
+        updateDebtInlineStatus();
       });
     });
 
     document.querySelectorAll('.chip-date').forEach((btn) => {
-      btn.addEventListener('click', () => { $('txDate').value = getTodayISO(Number(btn.dataset.offset)); });
+      btn.addEventListener('click', () => {
+        $('txDate').value = getTodayISO(Number(btn.dataset.offset));
+        updateDebtInlineStatus();
+      });
     });
 
     $('txForm').addEventListener('submit', (e) => {
@@ -3955,6 +4447,8 @@ select.input-sm:focus {
         group: state.selectedGroup,
         subCategory: state.selectedGroup === 'Chi' ? state.selectedSubCategory : '',
         spender: state.selectedGroup === 'Chi' ? state.selectedSpender : '',
+        fundingSource: state.selectedGroup === 'Chi' ? state.selectedFundingSource : '',
+        incomeSource: state.selectedGroup === 'Thu' ? state.selectedIncomeSource : '',
         note,
         author: existing ? existing.author : state.currentAuthor,
         updatedAt: Date.now(),
@@ -3966,8 +4460,19 @@ select.input-sm:focus {
         showToast('Đã cập nhật khoản ghi chép');
       } else {
         state.transactions.push(payload);
-        const spInfo = payload.group === 'Chi' ? ` (${payload.spender})` : '';
-        showToast(`Đã lưu khoản ${GROUP_META[payload.group].short}${spInfo}: ${formatVND(payload.amount)}`);
+        if (payload.group === 'Thu' && payload.incomeSource === 'Vay Nợ') {
+          const p = parseDateParts(date);
+          const monthDebt = getMonthDebtTotal(p.year, p.month);
+          if (monthDebt > DEBT_MONTHLY_LIMIT) {
+            showToast(`⚠️ CẢNH BÁO: Tổng Vay Nợ Tháng ${p.month}/${p.year} đã đạt ${formatVND(monthDebt)} (vượt quá 20 triệu)!`);
+          } else {
+            showToast(`Đã lưu khoản Vay Nợ: ${formatVND(payload.amount)} (Tháng ${p.month}: ${formatVND(monthDebt)}/20tr)`);
+          }
+        } else if (payload.group === 'Chi') {
+          showToast(`Đã lưu Chi (${payload.spender} · trừ ${payload.fundingSource}): ${formatVND(payload.amount)}`);
+        } else {
+          showToast(`Đã lưu khoản ${GROUP_META[payload.group].short}: ${formatVND(payload.amount)}`);
+        }
       }
 
       const { year } = parseDateParts(date);
@@ -4037,7 +4542,7 @@ select.input-sm:focus {
     });
 
     // History filters
-    ['searchInput', 'filterDay', 'filterGroup', 'filterSubCat', 'filterSpender'].forEach((id) => {
+    ['searchInput', 'filterDay', 'filterGroup', 'filterSubCat', 'filterSpender', 'filterSource'].forEach((id) => {
       $(id).addEventListener('input', renderHistoryTable);
       $(id).addEventListener('change', renderHistoryTable);
     });
@@ -4048,6 +4553,7 @@ select.input-sm:focus {
       $('filterGroup').value = 'all';
       $('filterSubCat').value = 'all';
       $('filterSpender').value = 'all';
+      $('filterSource').value = 'all';
       renderHistoryTable();
     });
 
